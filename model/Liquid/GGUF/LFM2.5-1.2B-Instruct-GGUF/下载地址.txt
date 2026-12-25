@@ -1,0 +1,13 @@
+# 模型下载地址
+# 克隆仓库后运行根目录的「拉取模型.py」即可自动下载本目录缺失的模型文件。
+# 格式为：相对路径 | 字节数（0 表示仅校验存在） | 主下载地址 | 镜像下载地址
+
+平台 = Hugging Face
+仓库 = LiquidAI/LFM2.5-1.2B-Instruct-GGUF
+主页 = https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF
+镜像平台 = ModelScope
+
+[文件]
+LFM2.5-1.2B-Instruct-Q4_K_M.gguf | 730895168 | https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-Q4_K_M.gguf | https://www.modelscope.cn/models/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/master/LFM2.5-1.2B-Instruct-Q4_K_M.gguf
+LICENSE | 0 | https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LICENSE | https://www.modelscope.cn/models/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/master/LICENSE
+README.md | 0 | https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/README.md | https://www.modelscope.cn/models/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/master/README.md

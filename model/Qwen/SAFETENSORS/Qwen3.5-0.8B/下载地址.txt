@@ -1,0 +1,22 @@
+# 模型下载地址
+# 克隆仓库后运行根目录的「拉取模型.py」即可自动下载本目录缺失的模型文件。
+# 格式为：相对路径 | 字节数（0 表示仅校验存在） | 主下载地址 | 镜像下载地址
+
+平台 = Hugging Face
+仓库 = Qwen/Qwen3.5-0.8B
+主页 = https://huggingface.co/Qwen/Qwen3.5-0.8B
+镜像平台 = ModelScope
+
+[文件]
+LICENSE | 0 | https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/LICENSE | https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B/resolve/master/LICENSE
+README.md | 0 | https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/README.md | https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B/resolve/master/README.md
+chat_template.jinja | 0 | https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/chat_template.jinja | https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B/resolve/master/chat_template.jinja
+config.json | 0 | https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/config.json | https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B/resolve/master/config.json
+merges.txt | 0 | https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/merges.txt | https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B/resolve/master/merges.txt
+model.safetensors-00001-of-00001.safetensors | 1746942600 | https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/model.safetensors-00001-of-00001.safetensors | https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B/resolve/master/model.safetensors-00001-of-00001.safetensors
+model.safetensors.index.json | 0 | https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/model.safetensors.index.json | https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B/resolve/master/model.safetensors.index.json
+preprocessor_config.json | 0 | https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/preprocessor_config.json | https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B/resolve/master/preprocessor_config.json
+tokenizer.json | 0 | https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/tokenizer.json | https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B/resolve/master/tokenizer.json
+tokenizer_config.json | 0 | https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/tokenizer_config.json | https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B/resolve/master/tokenizer_config.json
+video_preprocessor_config.json | 0 | https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/video_preprocessor_config.json | https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B/resolve/master/video_preprocessor_config.json
+vocab.json | 0 | https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/vocab.json | https://www.modelscope.cn/models/Qwen/Qwen3.5-0.8B/resolve/master/vocab.json

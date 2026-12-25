@@ -1,0 +1,18 @@
+# 模型下载地址
+# 克隆仓库后运行根目录的「拉取模型.py」即可自动下载本目录缺失的模型文件。
+# 格式为：相对路径 | 字节数（0 表示仅校验存在） | 主下载地址 | 镜像下载地址
+
+平台 = Hugging Face
+仓库 = onnx-community/LFM2.5-350M-ONNX
+主页 = https://huggingface.co/onnx-community/LFM2.5-350M-ONNX
+镜像平台 = ModelScope
+
+[文件]
+README.md | 0 | https://huggingface.co/onnx-community/LFM2.5-350M-ONNX/resolve/main/README.md | https://www.modelscope.cn/models/onnx-community/LFM2.5-350M-ONNX/resolve/master/README.md
+chat_template.jinja | 0 | https://huggingface.co/onnx-community/LFM2.5-350M-ONNX/resolve/main/chat_template.jinja | https://www.modelscope.cn/models/onnx-community/LFM2.5-350M-ONNX/resolve/master/chat_template.jinja
+config.json | 0 | https://huggingface.co/onnx-community/LFM2.5-350M-ONNX/resolve/main/config.json | https://www.modelscope.cn/models/onnx-community/LFM2.5-350M-ONNX/resolve/master/config.json
+generation_config.json | 0 | https://huggingface.co/onnx-community/LFM2.5-350M-ONNX/resolve/main/generation_config.json | https://www.modelscope.cn/models/onnx-community/LFM2.5-350M-ONNX/resolve/master/generation_config.json
+onnx/model_q4f16.onnx | 182827 | https://huggingface.co/onnx-community/LFM2.5-350M-ONNX/resolve/main/onnx/model_q4f16.onnx | https://www.modelscope.cn/models/onnx-community/LFM2.5-350M-ONNX/resolve/master/onnx/model_q4f16.onnx
+onnx/model_q4f16.onnx_data | 254965760 | https://huggingface.co/onnx-community/LFM2.5-350M-ONNX/resolve/main/onnx/model_q4f16.onnx_data | https://www.modelscope.cn/models/onnx-community/LFM2.5-350M-ONNX/resolve/master/onnx/model_q4f16.onnx_data
+tokenizer.json | 0 | https://huggingface.co/onnx-community/LFM2.5-350M-ONNX/resolve/main/tokenizer.json | https://www.modelscope.cn/models/onnx-community/LFM2.5-350M-ONNX/resolve/master/tokenizer.json
+tokenizer_config.json | 0 | https://huggingface.co/onnx-community/LFM2.5-350M-ONNX/resolve/main/tokenizer_config.json | https://www.modelscope.cn/models/onnx-community/LFM2.5-350M-ONNX/resolve/master/tokenizer_config.json

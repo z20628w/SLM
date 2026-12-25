@@ -1,0 +1,18 @@
+# 模型下载地址
+# 克隆仓库后运行根目录的「拉取模型.py」即可自动下载本目录缺失的模型文件。
+# 格式为：相对路径 | 字节数（0 表示仅校验存在） | 主下载地址 | 镜像下载地址
+
+平台 = Hugging Face
+仓库 = LiquidAI/LFM2.5-350M
+主页 = https://huggingface.co/LiquidAI/LFM2.5-350M
+镜像平台 = ModelScope
+
+[文件]
+LICENSE | 0 | https://huggingface.co/LiquidAI/LFM2.5-350M/resolve/main/LICENSE | https://www.modelscope.cn/models/LiquidAI/LFM2.5-350M/resolve/master/LICENSE
+README.md | 0 | https://huggingface.co/LiquidAI/LFM2.5-350M/resolve/main/README.md | https://www.modelscope.cn/models/LiquidAI/LFM2.5-350M/resolve/master/README.md
+chat_template.jinja | 0 | https://huggingface.co/LiquidAI/LFM2.5-350M/resolve/main/chat_template.jinja | https://www.modelscope.cn/models/LiquidAI/LFM2.5-350M/resolve/master/chat_template.jinja
+config.json | 0 | https://huggingface.co/LiquidAI/LFM2.5-350M/resolve/main/config.json | https://www.modelscope.cn/models/LiquidAI/LFM2.5-350M/resolve/master/config.json
+generation_config.json | 0 | https://huggingface.co/LiquidAI/LFM2.5-350M/resolve/main/generation_config.json | https://www.modelscope.cn/models/LiquidAI/LFM2.5-350M/resolve/master/generation_config.json
+model.safetensors | 708984464 | https://huggingface.co/LiquidAI/LFM2.5-350M/resolve/main/model.safetensors | https://www.modelscope.cn/models/LiquidAI/LFM2.5-350M/resolve/master/model.safetensors
+tokenizer.json | 0 | https://huggingface.co/LiquidAI/LFM2.5-350M/resolve/main/tokenizer.json | https://www.modelscope.cn/models/LiquidAI/LFM2.5-350M/resolve/master/tokenizer.json
+tokenizer_config.json | 0 | https://huggingface.co/LiquidAI/LFM2.5-350M/resolve/main/tokenizer_config.json | https://www.modelscope.cn/models/LiquidAI/LFM2.5-350M/resolve/master/tokenizer_config.json

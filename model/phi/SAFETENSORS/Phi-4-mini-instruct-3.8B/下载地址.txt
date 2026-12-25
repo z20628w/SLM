@@ -1,0 +1,30 @@
+# 模型下载地址
+# 克隆仓库后运行根目录的「拉取模型.py」即可自动下载本目录缺失的模型文件。
+# 格式为：相对路径 | 字节数（0 表示仅校验存在） | 主下载地址 | 镜像下载地址
+
+平台 = Hugging Face
+仓库 = microsoft/Phi-4-mini-instruct
+主页 = https://huggingface.co/microsoft/Phi-4-mini-instruct
+镜像平台 = ModelScope
+
+[文件]
+CODE_OF_CONDUCT.md | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/CODE_OF_CONDUCT.md | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/CODE_OF_CONDUCT.md
+LICENSE | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/LICENSE | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/LICENSE
+NOTICE.md | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/NOTICE.md | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/NOTICE.md
+README.md | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/README.md | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/README.md
+SECURITY.md | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/SECURITY.md | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/SECURITY.md
+added_tokens.json | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/added_tokens.json | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/added_tokens.json
+config.json | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/config.json | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/config.json
+configuration_phi3.py | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/configuration_phi3.py | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/configuration_phi3.py
+data_summary_card.md | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/data_summary_card.md | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/data_summary_card.md
+generation_config.json | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/generation_config.json | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/generation_config.json
+merges.txt | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/merges.txt | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/merges.txt
+model-00001-of-00002.safetensors | 4903637712 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/model-00001-of-00002.safetensors | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/model-00001-of-00002.safetensors
+model-00002-of-00002.safetensors | 2768428504 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/model-00002-of-00002.safetensors | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/model-00002-of-00002.safetensors
+model.safetensors.index.json | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/model.safetensors.index.json | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/model.safetensors.index.json
+modeling_phi3.py | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/modeling_phi3.py | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/modeling_phi3.py
+sample_finetune.py | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/sample_finetune.py | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/sample_finetune.py
+special_tokens_map.json | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/special_tokens_map.json | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/special_tokens_map.json
+tokenizer.json | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/tokenizer.json | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/tokenizer.json
+tokenizer_config.json | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/tokenizer_config.json | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/tokenizer_config.json
+vocab.json | 0 | https://huggingface.co/microsoft/Phi-4-mini-instruct/resolve/main/vocab.json | https://www.modelscope.cn/models/microsoft/Phi-4-mini-instruct/resolve/master/vocab.json

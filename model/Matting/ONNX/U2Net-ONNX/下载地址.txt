@@ -1,0 +1,9 @@
+# 模型下载地址
+# 克隆仓库后运行根目录的「拉取模型.py」即可自动下载本目录缺失的模型文件。
+# 格式为：相对路径 | 字节数（0 表示仅校验存在） | 主下载地址 | 镜像下载地址
+
+平台 = GitHub (rembg)
+主页 = https://github.com/danielgatis/rembg/releases/tag/v0.0.0
+
+[文件]
+u2net.onnx | 175997641 | https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx | 

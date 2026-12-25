@@ -1,0 +1,23 @@
+# 模型下载地址
+# 克隆仓库后运行根目录的「拉取模型.py」即可自动下载本目录缺失的模型文件。
+# 格式为：相对路径 | 字节数（0 表示仅校验存在） | 主下载地址 | 镜像下载地址
+
+平台 = Hugging Face
+仓库 = onnx-community/LFM2.5-VL-450M-ONNX
+主页 = https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX
+镜像平台 = ModelScope
+
+[文件]
+chat_template.jinja | 0 | https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX/resolve/main/chat_template.jinja | https://www.modelscope.cn/models/onnx-community/LFM2.5-VL-450M-ONNX/resolve/master/chat_template.jinja
+config.json | 0 | https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX/resolve/main/config.json | https://www.modelscope.cn/models/onnx-community/LFM2.5-VL-450M-ONNX/resolve/master/config.json
+generation_config.json | 0 | https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX/resolve/main/generation_config.json | https://www.modelscope.cn/models/onnx-community/LFM2.5-VL-450M-ONNX/resolve/master/generation_config.json
+onnx/decoder_model_merged_q4f16.onnx | 187056 | https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX/resolve/main/onnx/decoder_model_merged_q4f16.onnx | https://www.modelscope.cn/models/onnx-community/LFM2.5-VL-450M-ONNX/resolve/master/onnx/decoder_model_merged_q4f16.onnx
+onnx/decoder_model_merged_q4f16.onnx_data | 221411328 | https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX/resolve/main/onnx/decoder_model_merged_q4f16.onnx_data | https://www.modelscope.cn/models/onnx-community/LFM2.5-VL-450M-ONNX/resolve/master/onnx/decoder_model_merged_q4f16.onnx_data
+onnx/embed_tokens_q4f16.onnx | 1060 | https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX/resolve/main/onnx/embed_tokens_q4f16.onnx | https://www.modelscope.cn/models/onnx-community/LFM2.5-VL-450M-ONNX/resolve/master/onnx/embed_tokens_q4f16.onnx
+onnx/embed_tokens_q4f16.onnx_data | 38797312 | https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX/resolve/main/onnx/embed_tokens_q4f16.onnx_data | https://www.modelscope.cn/models/onnx-community/LFM2.5-VL-450M-ONNX/resolve/master/onnx/embed_tokens_q4f16.onnx_data
+onnx/vision_encoder_q4f16.onnx | 186719 | https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX/resolve/main/onnx/vision_encoder_q4f16.onnx | https://www.modelscope.cn/models/onnx-community/LFM2.5-VL-450M-ONNX/resolve/master/onnx/vision_encoder_q4f16.onnx
+onnx/vision_encoder_q4f16.onnx_data | 55330304 | https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX/resolve/main/onnx/vision_encoder_q4f16.onnx_data | https://www.modelscope.cn/models/onnx-community/LFM2.5-VL-450M-ONNX/resolve/master/onnx/vision_encoder_q4f16.onnx_data
+preprocessor_config.json | 0 | https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX/resolve/main/preprocessor_config.json | https://www.modelscope.cn/models/onnx-community/LFM2.5-VL-450M-ONNX/resolve/master/preprocessor_config.json
+processor_config.json | 0 | https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX/resolve/main/processor_config.json | https://www.modelscope.cn/models/onnx-community/LFM2.5-VL-450M-ONNX/resolve/master/processor_config.json
+tokenizer.json | 0 | https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX/resolve/main/tokenizer.json | https://www.modelscope.cn/models/onnx-community/LFM2.5-VL-450M-ONNX/resolve/master/tokenizer.json
+tokenizer_config.json | 0 | https://huggingface.co/onnx-community/LFM2.5-VL-450M-ONNX/resolve/main/tokenizer_config.json | https://www.modelscope.cn/models/onnx-community/LFM2.5-VL-450M-ONNX/resolve/master/tokenizer_config.json

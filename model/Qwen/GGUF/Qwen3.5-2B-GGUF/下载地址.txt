@@ -1,0 +1,12 @@
+# 模型下载地址
+# 克隆仓库后运行根目录的「拉取模型.py」即可自动下载本目录缺失的模型文件。
+# 格式为：相对路径 | 字节数（0 表示仅校验存在） | 主下载地址 | 镜像下载地址
+
+平台 = Hugging Face
+仓库 = unsloth/Qwen3.5-2B-GGUF
+主页 = https://huggingface.co/unsloth/Qwen3.5-2B-GGUF
+镜像平台 = ModelScope
+
+[文件]
+Qwen3.5-2B-UD-Q4_K_XL.gguf | 1339752704 | https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-UD-Q4_K_XL.gguf | https://www.modelscope.cn/models/unsloth/Qwen3.5-2B-GGUF/resolve/master/Qwen3.5-2B-UD-Q4_K_XL.gguf
+mmproj-F16.gguf | 668227264 | https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/mmproj-F16.gguf | https://www.modelscope.cn/models/unsloth/Qwen3.5-2B-GGUF/resolve/master/mmproj-F16.gguf

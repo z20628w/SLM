@@ -1,0 +1,11 @@
+#!/bin/sh
+# 由 安装Git自动下载.bat 复制到 .git/hooks/post-checkout。
+# 每次 git checkout 后自动补齐缺失的模型权重；设置 SLM_AUTO_PULL_MODELS=0 可临时关闭。
+[ "$SLM_AUTO_PULL_MODELS" = "0" ] && exit 0
+
+cd "$(git rev-parse --show-toplevel)" || exit 0
+[ -f "拉取模型.py" ] || exit 0
+
+GROUP="${SLM_AUTO_MODELS_GROUP:-onnx}"
+echo "[SLM] 检查模型权重（分组：$GROUP）..."
+python "拉取模型.py" --group "$GROUP" --check >/dev/null 2>&1 || python "拉取模型.py" --group "$GROUP"

@@ -1,0 +1,28 @@
+# 模型下载地址
+# 克隆仓库后运行根目录的「拉取模型.py」即可自动下载本目录缺失的模型文件。
+# 格式为：相对路径 | 字节数（0 表示仅校验存在） | 主下载地址 | 镜像下载地址
+
+平台 = Hugging Face
+仓库 = LiquidAI/LFM2.5-VL-3B-ONNX
+主页 = https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX
+镜像平台 = ModelScope
+
+[文件]
+LICENSE | 0 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/LICENSE | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/LICENSE
+README.md | 0 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/README.md | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/README.md
+chat_template.jinja | 0 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/chat_template.jinja | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/chat_template.jinja
+config.json | 0 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/config.json | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/config.json
+generation_config.json | 0 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/generation_config.json | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/generation_config.json
+onnx/decoder_model_merged_q4.onnx | 314561 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/onnx/decoder_model_merged_q4.onnx | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/onnx/decoder_model_merged_q4.onnx
+onnx/decoder_model_merged_q4.onnx_data | 32768000 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/onnx/decoder_model_merged_q4.onnx_data | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/onnx/decoder_model_merged_q4.onnx_data
+onnx/decoder_model_merged_q4.onnx_data_1 | 1048576000 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/onnx/decoder_model_merged_q4.onnx_data_1 | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/onnx/decoder_model_merged_q4.onnx_data_1
+onnx/decoder_model_merged_q4.onnx_data_2 | 531226624 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/onnx/decoder_model_merged_q4.onnx_data_2 | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/onnx/decoder_model_merged_q4.onnx_data_2
+onnx/decoder_model_merged_q4.onnx_data_3 | 534642688 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/onnx/decoder_model_merged_q4.onnx_data_3 | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/onnx/decoder_model_merged_q4.onnx_data_3
+onnx/decoder_model_merged_q4.onnx_data_4 | 456916992 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/onnx/decoder_model_merged_q4.onnx_data_4 | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/onnx/decoder_model_merged_q4.onnx_data_4
+onnx/embed_tokens.onnx | 1048576359 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/onnx/embed_tokens.onnx | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/onnx/embed_tokens.onnx
+onnx/vision_encoder_q4.onnx | 294322 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/onnx/vision_encoder_q4.onnx | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/onnx/vision_encoder_q4.onnx
+onnx/vision_encoder_q4.onnx_data | 269097152 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/onnx/vision_encoder_q4.onnx_data | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/onnx/vision_encoder_q4.onnx_data
+preprocessor_config.json | 0 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/preprocessor_config.json | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/preprocessor_config.json
+processor_config.json | 0 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/processor_config.json | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/processor_config.json
+tokenizer.json | 0 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/tokenizer.json | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/tokenizer.json
+tokenizer_config.json | 0 | https://huggingface.co/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/main/tokenizer_config.json | https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-ONNX/resolve/master/tokenizer_config.json
