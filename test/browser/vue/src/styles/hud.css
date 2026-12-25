@@ -1,0 +1,110 @@
+/* 科技感 HUD 增强层
+   来源：browser/index.html 第 527-634 行（迁移时原样搬运，未改一个字符） */
+/* ==========================================================================
+   科技感 HUD 增强层（追加在最后，用于覆盖上面的显式层级）
+   基调：深色为默认；霓虹青蓝发光；四角 HUD 角标；点阵网格 + 扫描线；
+        等宽字体承载数字；浅色主题保留但关闭辉光、降低饱和。
+   ========================================================================== */
+:root {
+  --glow:      #4dd8ff;                                  /* 霓虹青 */
+  --hud-line:  rgba(77,216,255,.22);
+  --hud-corner:rgba(77,216,255,.55);
+  --scan:      rgba(77,216,255,.05);
+}
+[data-theme="light"] {
+  --glow:      #2563eb;
+  --hud-line:  rgba(37,99,235,.20);
+  --hud-corner:rgba(37,99,235,.42);
+  --scan:      rgba(37,99,235,.028);
+}
+
+/* ---------- 顶栏：发光基线 ---------- */
+.topbar { position: relative; }
+.topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--hud-line) 18%, var(--accent) 50%, var(--hud-line) 82%, transparent);
+  box-shadow: 0 0 14px -3px var(--accent);
+}
+.logo { position: relative; box-shadow: 0 0 22px -6px color-mix(in srgb, var(--accent) 85%, transparent); }
+.logo::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 14px;
+  border: 1px solid var(--hud-corner); animation: hudPulse 3.4s ease-in-out infinite;
+}
+@keyframes hudPulse { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: .08; transform: scale(1.07); } }
+
+/* ---------- 主区：点阵网格 + 扫描线 ---------- */
+.main { position: relative; }
+.main::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: repeating-linear-gradient(0deg, var(--scan) 0 1px, transparent 1px 4px);
+}
+.main > * { position: relative; z-index: 1; }
+
+/* ---------- 卡片 / HUD 单元：四角角标 ---------- */
+.card, .hcell { position: relative; }
+.card::before, .card::after, .hcell::before, .hcell::after {
+  content: ""; position: absolute; width: 11px; height: 11px; pointer-events: none;
+  border: 0 solid var(--hud-corner);
+}
+.card::before,  .hcell::before  { left: -1px;  top: -1px;    border-left-width: 1px; border-top-width: 1px;    border-top-left-radius: 5px; }
+.card::after,   .hcell::after   { right: -1px; bottom: -1px; border-right-width: 1px; border-bottom-width: 1px; border-bottom-right-radius: 5px; }
+
+/* ---------- HERO 三栏 ---------- */
+.hero { display: grid; grid-template-columns: 236px minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.hcell {
+  background:
+    radial-gradient(130px 96px at 50% 20%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 72%),
+    var(--panel);
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 9px 10px 7px; display: flex; flex-direction: column; min-width: 0;
+}
+.hcell-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 9.5px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 4px;
+}
+.hcell-tag {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: 0; text-transform: none;
+  color: var(--accent); padding: 1px 6px; border-radius: 5px; white-space: nowrap;
+  background: var(--accent-soft); border: 1px solid var(--hud-line);
+}
+/* flex:0 0 auto 很关键：这三块 canvas 在 flex 列里，默认 flex-shrink:1 会被压扁，
+   雷达半径直接跟着缩水（实测高度被吃掉了 20px 左右）。 */
+#gauge, #ctxRing, #radar { width: 100%; height: 176px; display: block; flex: 0 0 auto; }
+.gauge-foot {
+  display: flex; gap: 14px; justify-content: center; margin-top: 2px;
+  font-size: 10.5px; color: var(--muted); font-family: var(--mono);
+}
+.gauge-foot b { color: var(--text-2); }
+.legend {
+  display: flex; flex-wrap: wrap; gap: 3px 11px; justify-content: center; margin-top: 3px;
+  font-size: 9.5px; font-family: var(--mono); color: var(--muted); min-height: 14px;
+}
+.legend i { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 4px; }
+.legend b { color: var(--text-2); font-weight: 650; }
+
+/* ---------- 双栏行 ---------- */
+.duo  { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.duo2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.duo .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.duo .metric .v { font-size: 17px; }
+.pipe-canvas { width: 100%; height: 96px; display: block; }
+#treemap { width: 100%; height: 196px; display: block; cursor: pointer; }
+.chart-wrap.short canvas { height: 86px; }
+.sub-h {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+  color: var(--muted); margin: 10px 0 3px; display: flex; align-items: center; gap: 8px;
+}
+.sub-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--hud-line), transparent); }
+
+/* ---------- 发光细节 ---------- */
+.bubble.ai.streaming {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent),
+              0 0 26px -10px var(--accent);
+}
+.bar-track i { box-shadow: 0 0 12px -4px var(--accent); }
+.metric::before { background: linear-gradient(180deg, var(--glow), var(--accent-2)); }
+#gauge, #ctxRing, #radar, #chart, #jitter, #pipe { filter: saturate(1.08); }
+[data-theme="light"] #gauge, [data-theme="light"] #ctxRing, [data-theme="light"] #radar,
+[data-theme="light"] #chart, [data-theme="light"] #jitter, [data-theme="light"] #pipe { filter: none; }
+

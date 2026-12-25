@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python 学习内容 · 前端转 SLM 版</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --ink:#16191d; --ink2:#545c6b; --ink3:#8a92a1;
+    --line:#e2e6ec; --ok:#17794a; --okbg:#e9f6ef; --warn:#a16207; --warnbg:#fdf4e3;
+    --bad:#b42318; --badbg:#fdedeb; --accent:#2f6df6; --accentbg:#eef3fe;
+    --purple:#6d4aff; --purplebg:#f0ecff;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 100px}
+  header{background:linear-gradient(135deg,#1b2437 0%,#2c3e63 55%,#3a4f7a 100%);
+    color:#fff;margin:0 -24px 0;padding:52px 44px 44px;border-radius:0 0 20px 20px}
+  header .kicker{font-size:12.5px;letter-spacing:2.5px;opacity:.65;font-weight:600;margin-bottom:12px}
+  header h1{margin:0 0 14px;font-size:33px;letter-spacing:-.6px;line-height:1.25}
+  header p{margin:0;opacity:.82;font-size:15px;max-width:780px}
+  header .meta{margin-top:22px;display:flex;gap:26px;flex-wrap:wrap;font-size:13px;opacity:.72}
+  nav{position:sticky;top:0;z-index:20;background:rgba(245,246,248,.93);backdrop-filter:blur(10px);
+    margin:0 -24px;padding:12px 44px;border-bottom:1px solid var(--line);
+    display:flex;gap:6px;flex-wrap:wrap}
+  nav a{font-size:12.5px;color:var(--ink2);text-decoration:none;padding:5px 11px;border-radius:7px;font-weight:500;transition:.15s}
+  nav a:hover{background:var(--accentbg);color:var(--accent)}
+  h2{font-size:22px;margin:52px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--ink);letter-spacing:-.3px}
+  h3{font-size:17px;margin:30px 0 12px}
+  h4{font-size:15px;margin:20px 0 8px;color:var(--ink)}
+  p{margin:11px 0}
+  ul,ol{margin:10px 0;padding-left:24px}
+  li{margin:6px 0}
+  code{background:#eaedf2;padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:12.5px;color:#b3261e}
+  pre{background:#1a1f2b;color:#e7eaf0;padding:16px 18px;border-radius:10px;overflow-x:auto;
+    font-family:var(--mono);font-size:12.5px;line-height:1.7;margin:14px 0}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  .cm{color:#8a94a8}
+  .kw{color:#82aaff}
+  .st{color:#c3e88d}
+  .num{color:#f78c6c}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;overflow:hidden;font-size:13.5px;margin:16px 0}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef1f5;font-weight:600;font-size:12.5px;color:var(--ink2)}
+  tr:last-child td{border-bottom:none}
+  td code{font-size:12px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
+  .box.info{border-left:5px solid var(--accent)}
+  .box.ok{border-left:5px solid var(--ok)}
+  .box.warn{border-left:5px solid var(--warn)}
+  .box .t{font-weight:700;margin-bottom:8px;font-size:15px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+  .vs > div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .vs .h{font-size:12.5px;font-weight:700;margin-bottom:8px;color:var(--ink3)}
+  .vs .js .h{color:#e8a33d}
+  .vs pre{margin:0}
+  @media(max-width:820px){.vs{grid-template-columns:1fr}}
+  .real{background:#f6f3ff;border:1px solid #e3dcff;border-radius:10px;padding:14px 16px;margin:14px 0}
+  .real .h{font-size:12.5px;font-weight:700;color:var(--purple);margin-bottom:8px}
+  .real pre{background:#221d33}
+  .foot{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink3);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">PYTHON CORE · 给会 JS / Vue 的人</div>
+  <h1>Python 学习内容</h1>
+  <p>这是知识本体，不是路线图：从语法到对象、异常、文件，每节都给代码，并和你已经会的 JavaScript 对照，
+  最后全部落回你手里 <code style="color:#fff;background:rgba(255,255,255,.15)">test/python/scripts/</code> 的真实脚本。
+  目标只有一个：<strong>能读懂、能改参数、看得懂报错</strong>，不当全栈工程师。</p>
+  <div class="meta">
+    <span>🐍 Python 3.13</span>
+    <span>🔁 全程对照 JS</span>
+    <span>📄 落点：s1 / s3 / slm_models.py</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#s1">1 运行方式</a>
+  <a href="#s2">2 语法骨架</a>
+  <a href="#s3">3 变量与类型</a>
+  <a href="#s4">4 字符串</a>
+  <a href="#s5">5 容器</a>
+  <a href="#s6">6 控制流</a>
+  <a href="#s7">7 函数</a>
+  <a href="#s8">8 模块</a>
+  <a href="#s9">9 面向对象</a>
+  <a href="#s10">10 异常</a>
+  <a href="#s11">11 文件与JSON</a>
+  <a href="#s12">12 内置函数</a>
+  <a href="#s13">13 读真实脚本</a>
+</nav>
+
+<!-- 1 -->
+<h2 id="s1">1. Python 是什么、怎么跑起来</h2>
+<p>Python 是<strong>解释型</strong>语言，脚本从上到下顺序执行，没有浏览器、没有 DOM。一个 <code>.py</code> 文件就是一段顺序执行的指令。</p>
+
+<h3>两种运行方式</h3>
+<div class="vs">
+  <div>
+    <div class="h">方式 A：写文件再运行（你脚本里都是这种）</div>
+<pre><code><span class="cm"># 文件 hello.py</span>
+print("你好")
+
+<span class="cm"># 终端执行：</span>
+<span class="cm"># python hello.py</span></code></pre>
+  </div>
+  <div class="js">
+    <div class="h">对照 JS：node hello.js</div>
+<pre><code><span class="cm">// hello.js</span>
+console.log("你好");
+<span class="cm">// 终端：node hello.js</span></code></pre>
+  </div>
+</div>
+
+<p>方式 B：交互式 REPL，终端敲 <code>python</code> 回车，一行一行即时执行，适合试语法，相当于浏览器 DevTools 控制台。</p>
+
+<div class="box info">
+  <div class="t">关键区别（先建立印象，后面展开）</div>
+  <p>JS 在浏览器/Node 里跑；Python 脚本直接被 Python 解释器执行。你写的 <code>s1_read_header.py</code> 就是一个被 <code>python s1_read_header.py</code> 从上到下跑完的文件。</p>
+</div>
+
+<!-- 2 -->
+<h2 id="s2">2. 语法骨架：缩进、冒号、注释、docstring</h2>
+<p>Python 最颠覆 JS 习惯的一点：<strong>缩进就是代码块</strong>，不靠花括号 <code>{}</code>。</p>
+
+<table>
+  <tr><th>要素</th><th>Python</th><th>JS 对照</th></tr>
+  <tr><td>代码块</td><td>缩进 4 个空格，靠缩进分层</td><td><code>{ }</code> 包起来</td></tr>
+  <tr><td>语句结尾</td><td>不写分号，换行即结束</td><td>习惯写 <code>;</code></td></tr>
+  <tr><td>块开头</td><td>行尾必须有冒号 <code>:</code></td><td><code>)</code> 后直接 <code>{</code></td></tr>
+  <tr><td>单行注释</td><td><code>#</code></td><td><code>//</code></td></tr>
+  <tr><td>多行说明</td><td><code>"""三引号"""</code> 文档串 docstring</td><td><code>/* */</code> JSDoc</td></tr>
+</table>
+
+<pre><code><span class="cm"># 单行注释，井号开头</span>
+
+<span class="cm">"""这是模块 docstring：写在文件最顶部，说明这个文件干嘛</span>
+<span class="cm">可以写好几行，三引号包住。你的 s1 文件开头那段就是。"""</span>
+
+<span class="kw">def</span> add(a, b):          <span class="cm"># 函数定义行尾冒号，下一行缩进</span>
+    <span class="kw">return</span> a + b        <span class="cm"># 这一行属于函数体，因为缩进了</span>
+
+x = add(1, 2)            <span class="cm"># 没缩进，就回到外层</span></code></pre>
+
+<div class="box warn">
+  <div class="t">最常见报错：IndentationError</div>
+  <p>混用 Tab 和空格、或少缩进一级，Python 直接报 <code>IndentationError: expected an indented block</code>。VS Code 打开 .py 默认会自动用 4 空格，别自己手敲 Tab。</p>
+</div>
+
+<!-- 3 -->
+<h2 id="s3">3. 变量与基本类型</h2>
+<p>Python 变量<strong>没有声明关键字</strong>（不用 <code>const/let/var</code>），直接赋值，类型由值决定，所以叫<strong>动态类型</strong>。</p>
+
+<pre><code>name = <span class="st">"phi"</span>      <span class="cm"># str 字符串</span>
+size = <span class="num">4.7</span>          <span class="cm"># float 小数</span>
+layers = <span class="num">32</span>         <span class="cm"># int 整数</span>
+ok = <span class="kw">True</span>           <span class="cm"># bool，首字母大写</span>
+nothing = <span class="kw">None</span>       <span class="cm"># 空值，对应 JS 的 null（注意不是 null）</span></code></pre>
+
+<table>
+  <tr><th>Python</th><th>JS</th><th>说明</th></tr>
+  <tr><td><code>int</code> / <code>float</code></td><td><code>number</code></td><td>Python 把整数和小数分开</td></tr>
+  <tr><td><code>str</code></td><td><code>string</code></td><td>单双引号都行</td></tr>
+  <tr><td><code>True / False</code></td><td><code>true / false</code></td><td>首字母大写</td></tr>
+  <tr><td><code>None</code></td><td><code>null</code></td><td>判断空用 <code>if x is None</code></td></tr>
+  <tr><td><code>and / or / not</code></td><td><code>&amp;&amp; / || / !</code></td><td>逻辑运算符写法完全不同</td></tr>
+  <tr><td><code>==</code> 比较值</td><td><code>===</code></td><td>Python 没有 <code>===</code>，身份判断用 <code>is</code></td></tr>
+</table>
+
+<h3>类型查看与转换</h3>
+<pre><code>type(size)              <span class="cm"># &lt;class 'float'&gt;</span>
+str(layers)             <span class="cm"># int → str，像 String(n)</span>
+int("42")               <span class="cm"># str → int，像 parseInt</span>
+float("1.59")           <span class="cm"># str → float</span></code></pre>
+
+<h3>算术与比较</h3>
+<pre><code><span class="num">7</span> / <span class="num">2</span>      <span class="cm"># 3.5  普通除法永远得小数</span>
+<span class="num">7</span> // <span class="num">2</span>     <span class="cm"># 3    整除（向下取整），JS 没有直接对应</span>
+<span class="num">7</span> % <span class="num">2</span>      <span class="cm"># 1    取余，同 JS</span>
+<span class="num">2</span> ** <span class="num">10</span>    <span class="cm"># 1024 幂运算，对应 JS 的 2**10</span></code></pre>
+
+<!-- 4 -->
+<h2 id="s4">4. 字符串：f-string、方法、切片</h2>
+
+<h3>f-string 格式化（你脚本里满屏都是）</h3>
+<p>字符串前加 <code>f</code>，用 <code>{}</code> 嵌入变量，还能在冒号后写格式，这是 Python 最常用的写法，对应 JS 模板字符串。</p>
+<div class="vs">
+  <div>
+    <div class="h">Python f-string</div>
+<pre><code>n = <span class="num">1.59</span>
+print(f"显存 {n} GB")
+print(f"{n:.3f} GB")        <span class="cm"># 保留3位小数</span>
+print(f"{n/1e9:.4f} B")     <span class="cm"># 科学计数换算</span></code></pre>
+  </div>
+  <div class="js">
+    <div class="h">JS 模板字符串</div>
+<pre><code>const n = 1.59;
+console.log(`显存 ${n} GB`);
+n.toFixed(3);               <span class="cm">// 保留3位</span></code></pre>
+  </div>
+</div>
+
+<p>对齐与占位（s1 里打印模块表用的就是这个）：</p>
+<pre><code>f"{k:32s}"          <span class="cm"># 字符串占宽32，左对齐补空格</span>
+f"{v/1e6:9.1f} M"  <span class="cm"># 数字总宽9、1位小数</span>
+f"{p:5s}"          <span class="cm"># 占宽5</span></code></pre>
+
+<h3>常用字符串方法（和 JS 很像）</h3>
+<pre><code>s = <span class="st">"  Hello, Qwen  "</span>
+s.strip()              <span class="cm"># "Hello, Qwen" 去首尾空白，对应 trim()</span>
+s.lower()              <span class="cm"># 转小写，对应 toLowerCase()</span>
+s.replace(<span class="st">"Qwen"</span>, <span class="st">"Phi"</span>)
+s.split(<span class="st">"."</span>)          <span class="cm"># 按点切成分组数组，对应 split()</span>
+<span class="st">","</span>.join([<span class="st">"a"</span>,<span class="st">"b"</span>]) <span class="cm"># 用逗号拼回，对应 join()</span>
+<span class="st">"phi"</span> <span class="kw">in</span> <span class="st">"Phi-4-mini"</span>   <span class="cm"># 包含判断，True</span></code></pre>
+
+<h3>切片（list 和 str 通用）</h3>
+<pre><code>s = <span class="st">"ABCDEFG"</span>
+s[<span class="num">0</span>:<span class="num">3</span>]    <span class="cm"># "ABC"  取索引0到2（含头不含尾）</span>
+s[:<span class="num">3</span>]     <span class="cm"># "ABC"  从头取</span>
+s[<span class="num">3</span>:]     <span class="cm"># "DEFG" 从3取到尾</span>
+s[-<span class="num">2</span>:]    <span class="cm"># "FG"   负索引从倒数取</span></code></pre>
+
+<!-- 5 -->
+<h2 id="s5">5. 容器：list、dict、tuple、set</h2>
+
+<h3>list ≈ JS 数组</h3>
+<pre><code>files = [<span class="st">"a.safetensors"</span>, <span class="st">"b.safetensors"</span>]
+files[<span class="num">0</span>]            <span class="cm"># 索引取，同 JS</span>
+len(files)           <span class="cm"># 长度，对应 files.length</span>
+files.append(<span class="st">"c"</span>)  <span class="cm"># 末尾加，对应 push()</span>
+files.sort()         <span class="cm"># 原地排序</span>
+files + [<span class="st">"d"</span>]      <span class="cm"># 拼接，返回新列表</span></code></pre>
+
+<h3>dict ≈ JS 对象 / Map（你脚本里最核心的结构）</h3>
+<pre><code>DTYPE_BYTES = {
+    <span class="st">"F16"</span>: <span class="num">2</span>,
+    <span class="st">"BF16"</span>: <span class="num">2</span>,
+    <span class="st">"F32"</span>: <span class="num">4</span>,
+}
+DTYPE_BYTES[<span class="st">"F16"</span>]              <span class="cm"># 2，按键取值（像 obj.x 或 obj["x"]）</span>
+DTYPE_BYTES.get(<span class="st">"F8"</span>, <span class="num">2</span>)        <span class="cm"># 取不到给默认值2，不会报错；JS 没有内置 .get()</span>
+DTYPE_BYTES.get(<span class="st">"F8"</span>)           <span class="cm"># 取不到返回 None</span>
+<span class="st">"F16"</span> <span class="kw">in</span> DTYPE_BYTES        <span class="cm"># 键是否存在，True</span>
+DTYPE_BYTES[<span class="st">"I8"</span>] = <span class="num">1</span>          <span class="cm"># 新增键值</span></code></pre>
+
+<p>遍历 dict 的三种方式（s1 的 <code>for k, v in head.items()</code> 就是第一种）：</p>
+<pre><code><span class="kw">for</span> k, v <span class="kw">in</span> DTYPE_BYTES.items():   <span class="cm"># 同时拿到键和值，最常用</span>
+    print(k, v)
+<span class="kw">for</span> k <span class="kw">in</span> DTYPE_BYTES:            <span class="cm"># 只遍历键</span>
+    pass
+<span class="kw">for</span> v <span class="kw">in</span> DTYPE_BYTES.values():   <span class="cm"># 只遍历值</span>
+    pass</code></pre>
+
+<h3>tuple 元组 ≈ 只读数组</h3>
+<pre><code>point = (<span class="num">3</span>, <span class="num">4</span>)
+<span class="cm"># 不能改元素，主要用于：多返回值和解包</span>
+tok, model = load(key)        <span class="cm"># 函数返回两个值，分别接住（见 s3）</span>
+(n,) = struct.unpack(<span class="st">"&lt;Q"</span>, f.read(<span class="num">8</span>))  <span class="cm"># 单元素元组要写逗号，见 s1</span></code></pre>
+
+<h3>set 集合：自动去重、无序</h3>
+<pre><code>names = {<span class="st">"phi"</span>, <span class="st">"lfm"</span>, <span class="st">"phi"</span>}
+<span class="cm"># {'phi', 'lfm'} 自动去掉重复</span>
+set(found)   <span class="cm"># 把列表去重，slm_models.py 的 discover() 用了</span></code></pre>
+
+<h3>推导式 ≈ JS 的 map / filter（Python 惯用法，务必看懂）</h3>
+<div class="vs">
+  <div>
+    <div class="h">Python 列表推导式</div>
+<pre><code>[p.lower() <span class="kw">for</span> p <span class="kw">in</span> d.parts]
+<span class="cm"># 每个 p 都转小写</span>
+
+[d <span class="kw">for</span> d <span class="kw">in</span> hits
+ <span class="kw">if</span> <span class="st">"safetensors"</span> <span class="kw">in</span> d.parts]
+<span class="cm"># 带条件过滤</span></code></pre>
+  </div>
+  <div class="js">
+    <div class="h">JS map / filter</div>
+<pre><code>d.parts.map(p =&gt; p.toLowerCase())
+
+hits.filter(d =&gt;
+  d.parts.includes("safetensors"))</code></pre>
+  </div>
+</div>
+
+<!-- 6 -->
+<h2 id="s6">6. 控制流：if、for、while</h2>
+
+<h3>if / elif / else（注意是 elif，不是 else if）</h3>
+<pre><code><span class="kw">if</span> not d.exists():
+    print(<span class="st">"路径不存在"</span>)
+    <span class="kw">continue</span>
+<span class="kw">elif</span> files:
+    print(<span class="st">"找到文件"</span>)
+<span class="kw">else</span>:
+    print(<span class="st">"啥也没有"</span>)</code></pre>
+<table>
+  <tr><th>Python</th><th>JS</th></tr>
+  <tr><td><code>if / elif / else</code></td><td><code>if / else if / else</code></td></tr>
+  <tr><td>判空习惯：<code>if files:</code>（空列表/None/0 都是假）</td><td><code>if (files.length)</code></td></tr>
+  <tr><td><code>if not x:</code></td><td><code>if (!x)</code></td></tr>
+</table>
+
+<h3>for ... in（≈ JS 的 for...of）</h3>
+<pre><code><span class="kw">for</span> fp <span class="kw">in</span> files:          <span class="cm"># 直接遍历元素，不用下标</span>
+    print(fp)
+
+<span class="kw">for</span> i, fp <span class="kw">in</span> enumerate(files):   <span class="cm"># 同时拿下标和元素（见第12节）</span>
+    print(i, fp)
+
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">10</span>):        <span class="cm"># 0..9，对应 for(let i=0;i&lt;10;i++)</span>
+    print(i)
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">1</span>, <span class="num">13</span>, <span class="num">2</span>):  <span class="cm"># 1,3,5,...,11 起、止(不含)、步长</span>
+    pass</code></pre>
+
+<h3>while 与 break / continue</h3>
+<pre><code><span class="kw">while</span> <span class="kw">True</span>:                 <span class="cm"># s3 的聊天主循环就是死循环，靠 break 退出</span>
+    q = input(<span class="st">"你 &gt; "</span>).strip()
+    <span class="kw">if</span> q == <span class="st">"/exit"</span>:
+        <span class="kw">break</span>            <span class="cm"># 跳出循环，同 JS</span>
+    <span class="kw">if</span> <span class="kw">not</span> q:
+        <span class="kw">continue</span>         <span class="cm"># 跳过本轮，同 JS</span></code></pre>
+
+<!-- 7 -->
+<h2 id="s7">7. 函数：def、参数、返回值、lambda</h2>
+
+<h3>基本定义与默认参数</h3>
+<pre><code><span class="kw">def</span> load(key, four_bit=<span class="kw">False</span>):   <span class="cm"># 默认参数写在后面，见 s3</span>
+    path = MODELS[key]
+    <span class="kw">return</span> tok, model          <span class="cm"># 可同时返回多个值（打包成 tuple）</span></code></pre>
+<div class="vs">
+  <div>
+    <div class="h">Python</div>
+<pre><code><span class="kw">def</span> f(a, b=<span class="num">10</span>):
+    <span class="kw">return</span> a + b
+f(<span class="num">1</span>)        <span class="cm"># 用默认值 b=10</span>
+f(<span class="num">1</span>, b=<span class="num">20</span>) <span class="cm"># 关键字传参</span></code></pre>
+  </div>
+  <div class="js">
+    <div class="h">JS</div>
+<pre><code>function f(a, b = 10) {
+  return a + b;
+}
+f(1);
+f(1, {b:20}); <span class="cm">// JS 这样写要解构</span></code></pre>
+  </div>
+</div>
+
+<h3>*args 和 **kwargs（读懂即可，少自己写）</h3>
+<pre><code><span class="cm"># 定义方：接收任意多个位置参数 / 关键字参数</span>
+<span class="kw">def</span> demo(*args, **kwargs):
+    print(args, kwargs)
+
+<span class="cm"># 调用方：**把字典解包成关键字参数（s3 加载模型用的就是这个）</span>
+kw = dict(dtype=torch.bfloat16, device_map=<span class="st">"cuda"</span>)
+model = cls.from_pretrained(path, **kw)
+<span class="cm"># 等价于 from_pretrained(path, dtype=..., device_map="cuda")</span></code></pre>
+
+<h3>lambda 匿名函数（s1 排序用了）</h3>
+<pre><code><span class="cm"># sorted 的 key 指定"按什么排"，lambda 就是个一行小函数</span>
+sorted(buckets.items(), key=<span class="kw">lambda</span> x: -x[<span class="num">1</span>])
+<span class="cm"># 等价 JS: [...].sort((x) =&gt; -x[1])，按第二项降序</span></code></pre>
+
+<!-- 8 -->
+<h2 id="s8">8. 模块与 import、标准库、pip</h2>
+<p>一个 .py 文件就是一个模块。开头 <code>import</code> 把别人写好的功能拿进来，你脚本顶部那一堆 import 就是干这个。</p>
+
+<pre><code><span class="kw">import</span> json                  <span class="cm"># 用 json.loads() 全名调用</span>
+<span class="kw">import</span> struct
+<span class="kw">from</span> math <span class="kw">import</span> prod        <span class="cm"># 只拿 prod，直接用 prod()</span>
+<span class="kw">from</span> pathlib <span class="kw">import</span> Path    <span class="cm"># 拿 Path 类，见 s1</span>
+<span class="kw">from</span> slm_models <span class="kw">import</span> MODELS  <span class="cm"># 导入同目录自己写的文件（见第13节）</span></code></pre>
+
+<table>
+  <tr><th>常用标准库（脚本里出现过的）</th><th>作用</th></tr>
+  <tr><td><code>json</code></td><td>解析/生成 JSON，<code>json.loads()</code> 字符串→dict，<code>json.dumps()</code> dict→字符串</td></tr>
+  <tr><td><code>pathlib.Path</code></td><td>路径对象：<code>.exists()</code> / <code>.glob()</code> / <code>.rglob()</code> / <code>/</code> 拼路径</td></tr>
+  <tr><td><code>struct</code></td><td>读写二进制结构（s1 读 8 字节头部长度）</td></tr>
+  <tr><td><code>re</code></td><td>正则，<code>re.sub(模式, 替换, 文本)</code>，s3 去 &lt;think&gt; 块用了</td></tr>
+  <tr><td><code>argparse</code></td><td>解析命令行参数 <code>--model</code>，s3 用了</td></tr>
+  <tr><td><code>threading.Thread</code></td><td>开线程跑模型流式生成，s3 用了</td></tr>
+  <tr><td><code>time</code></td><td><code>time.time()</code> 计时</td></tr>
+</table>
+
+<h3>第三方包与虚拟环境（够用认知）</h3>
+<pre><code><span class="cm"># 安装第三方库，对应 npm install</span>
+pip install transformers torch
+
+<span class="cm"># 虚拟环境：给项目单独隔离一套依赖，类似前端的 node_modules，</span>
+<span class="cm"># 你机器上 slmchk/已有环境，脚本直接复用，不需要自己建。</span></code></pre>
+
+<h3>if __name__ == "__main__"（每个脚本末尾都有，必须看懂）</h3>
+<pre><code><span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:
+    main()
+<span class="cm"># 意思：只有"直接运行这个文件"时才执行 main()；</span>
+<span class="cm"># 如果它被别的文件 import，则不自动执行。像 JS 的"只在入口跑"判断。</span></code></pre>
+
+<!-- 9 -->
+<h2 id="s9">9. 面向对象够用版：class、self、方法</h2>
+<p>你不需要会设计类，只需要<strong>看得懂别人 new 出来的对象在调方法</strong>。transformers 的 model、tokenizer 都是对象。</p>
+
+<pre><code><span class="kw">class</span> ChatBot:
+    <span class="kw">def</span> __init__(self, name):      <span class="cm"># 构造函数，对应 JS constructor()</span>
+        self.name = name           <span class="cm"># self 相当于 JS 的 this，必须写第一个参数</span>
+
+    <span class="kw">def</span> greet(self):               <span class="cm"># 方法，第一个永远是 self</span>
+        <span class="kw">return</span> <span class="st">"我是 "</span> + self.name
+
+bot = ChatBot(<span class="st">"Phi"</span>)   <span class="cm"># 创建对象，不需要 new 关键字</span>
+bot.greet()               <span class="cm"># 调方法，对应 bot.greet()</span></code></pre>
+
+<div class="real">
+  <div class="h">真实脚本里的对象调用（s3）</div>
+<pre><code>tok = AutoTokenizer.from_pretrained(path)      <span class="cm"># 类方法造出 tokenizer 对象</span>
+cfg = AutoConfig.from_pretrained(path)
+model = cls.from_pretrained(path, **kw).eval() <span class="cm"># .eval() 是对象方法，切到推理模式</span>
+ids = tok.apply_chat_template(history, ...)   <span class="cm"># tok 这个对象调自己的方法</span>
+ids = ids.to(<span class="st">"cuda"</span>)                         <span class="cm"># 张量对象调 .to() 搬到显卡</span></code></pre>
+</div>
+
+<p>判断一个东西是不是对象：<code>xxx.method()</code> 点号后面跟括号，就是对象在调方法；<code>xxx.attr</code> 点号无括号，就是取属性。</p>
+
+<!-- 10 -->
+<h2 id="s10">10. 异常处理：try / except / finally / raise</h2>
+<p>对应 JS 的 <code>try / catch / finally</code>，只是拼写不同。脚本里用它兜住用户输入中断，不让程序崩溃。</p>
+
+<pre><code><span class="kw">try</span>:
+    q = input(<span class="st">"你 &gt; "</span>).strip()
+<span class="kw">except</span> (EOFError, KeyboardInterrupt):   <span class="cm"># 同时捕获两种异常，对应 catch(e)</span>
+    print()
+    <span class="kw">break</span>
+
+<span class="cm"># 主动抛错，对应 throw</span>
+<span class="kw">if</span> frag <span class="kw">is</span> <span class="kw">None</span>:
+    <span class="kw">raise</span> KeyError(f<span class="st">"未知的模型名 {key!r}"</span>)</code></pre>
+<table>
+  <tr><th>Python</th><th>JS</th></tr>
+  <tr><td><code>try / except / finally</code></td><td><code>try / catch / finally</code></td></tr>
+  <tr><td><code>raise X("msg")</code></td><td><code>throw new X("msg")</code></td></tr>
+  <tr><td><code>except 错误名:</code></td><td><code>catch (e)</code>，Python 可按类型分别接</td></tr>
+</table>
+
+<!-- 11 -->
+<h2 id="s11">11. 文件、JSON、with 语句、Path</h2>
+
+<h3>with open（自动关文件，对应 JS 不需要手动管）</h3>
+<pre><code><span class="kw">with</span> open(path, <span class="st">"rb"</span>) <span class="kw">as</span> f:     <span class="cm"># rb=二进制只读；with 结束自动关闭文件</span>
+    (n,) = struct.unpack(<span class="st">"&lt;Q"</span>, f.read(<span class="num">8</span>))
+    head = json.loads(f.read(n))</code></pre>
+<p><code>with</code> 是上下文管理器：进入时打开、退出时自动释放（文件句柄、GPU 资源都用它），不用写 finally 关闭。</p>
+
+<h3>Path 路径对象（比拼字符串可靠）</h3>
+<pre><code><span class="kw">from</span> pathlib <span class="kw">import</span> Path
+p = Path(r<span class="st">"E:\SLM\model"</span>)   <span class="cm"># r"..." 原始字符串，反斜杠不转义</span>
+p.exists()                  <span class="cm"># 路径在不在</span>
+p / <span class="st">"config.json"</span>          <span class="cm"># 用 / 拼子路径，跨平台自动处理斜杠</span>
+p.glob(<span class="st">"*.safetensors"</span>)    <span class="cm"># 当前层匹配，s1 找权重分片</span>
+p.rglob(<span class="st">"*"</span>)              <span class="cm"># 递归往下找，slm_models 扫模型目录</span>
+p.name                     <span class="cm"># 最后一段目录名</span>
+str(p)                     <span class="cm"># Path 转成字符串</span></code></pre>
+
+<h3>JSON 读写（s1 读 config.json）</h3>
+<pre><code>cfg_p = d / <span class="st">"config.json"</span>
+cfg = json.loads(cfg_p.read_text(encoding=<span class="st">"utf-8"</span>))  <span class="cm"># 文本→dict</span>
+cfg[<span class="st">"model_type"</span>]
+json.dumps(obj, ensure_ascii=<span class="kw">False</span>)               <span class="cm"># dict→字符串，写文件用</span></code></pre>
+
+<!-- 12 -->
+<h2 id="s12">12. 必会的内置函数</h2>
+<table>
+  <tr><th>函数</th><th>作用</th><th>JS 对照</th></tr>
+  <tr><td><code>len(x)</code></td><td>长度 / 元素个数</td><td><code>x.length</code></td></tr>
+  <tr><td><code>range(n)</code></td><td>生成 0..n-1</td><td>手写 for 循环</td></tr>
+  <tr><td><code>enumerate(seq)</code></td><td>同时给下标和元素</td><td><code>arr.entries()</code></td></tr>
+  <tr><td><code>zip(a, b)</code></td><td>把两个列表按位配对</td><td>手写合并</td></tr>
+  <tr><td><code>sorted(x, key=, reverse=)</code></td><td>返回新排序列表（不改原）</td><td><code>[...].sort()</code></td></tr>
+  <tr><td><code>sum(x)</code> / <code>max()</code> / <code>min()</code></td><td>求和/最大/最小</td><td>reduce / Math.max</td></tr>
+  <tr><td><code>any(seq)</code> / <code>all(seq)</code></td><td>任一为真 / 全部为真</td><td><code>.some()</code> / <code>.every()</code></td></tr>
+  <tr><td><code>map(fn, seq)</code> / <code>filter(fn, seq)</code></td><td>映射 / 过滤（实战多用推导式替代）</td><td><code>.map()</code> / <code>.filter()</code></td></tr>
+  <tr><td><code>hasattr(obj, "x")</code></td><td>对象有没有某属性/方法，s3 用了</td><td><code>"x" in obj</code></td></tr>
+</table>
+
+<pre><code><span class="kw">for</span> i, item <span class="kw">in</span> enumerate(files, start=<span class="num">1</span>):
+    print(i, item)
+
+any(d.glob(<span class="st">"*.safetensors"</span>))   <span class="cm"># 目录里有没有权重文件（slm_models._is_model_dir）</span></code></pre>
+
+<!-- 13 -->
+<h2 id="s13">13. 把上面的知识放回你的真实脚本</h2>
+<p>下面挑你手里三个文件的关键段，逐行对应前面学过的语法。这一节就是用来"对上号"的。</p>
+
+<h3>13.1 slm_models.py：字典、函数、推导式、异常</h3>
+<div class="real">
+<pre><code><span class="kw">import</span> re
+<span class="kw">from</span> pathlib <span class="kw">import</span> Path          <span class="cm"># 模块导入</span>
+
+MODEL_ROOT = Path(r<span class="st">"E:\SLM\model"</span>)   <span class="cm"># 原始字符串 + Path 对象</span>
+
+ALIASES = {                          <span class="cm"># dict：逻辑名 → 目录名片段</span>
+    <span class="st">"0.8b"</span>: <span class="st">"Qwen3.5-0.8B"</span>,
+    <span class="st">"2b"</span>:   <span class="st">"Qwen3.5-2B"</span>,
+    <span class="st">"phi"</span>:  <span class="st">"Phi-4-mini"</span>,
+    <span class="st">"lfm"</span>:  <span class="st">"LFM2.5-2.6B"</span>,
+}
+
+<span class="kw">def</span> _is_model_dir(d: Path) -&gt; bool:   <span class="cm"># 函数，冒号缩进，类型标注先忽略</span>
+    <span class="kw">if not</span> d.is_dir():               <span class="cm"># not + 判断</span>
+        <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">if</span> (d / <span class="st">"config.json"</span>).exists():  <span class="cm"># Path 拼路径 + .exists()</span>
+        <span class="kw">return</span> <span class="kw">True</span>
+    <span class="kw">return</span> any(d.glob(<span class="st">"*.safetensors"</span>))  <span class="cm"># any + glob</span>
+
+<span class="kw">def</span> resolve(key: str) -&gt; Path:
+    frag = ALIASES.get(key)           <span class="cm"># dict.get，取不到返回 None</span>
+    <span class="kw">if</span> frag <span class="kw">is</span> <span class="kw">None</span>:               <span class="cm"># 判空用 is None</span>
+        <span class="kw">raise</span> KeyError(f<span class="st">"未知的模型名 {key!r}"</span>)  <span class="cm"># f-string + raise</span>
+    ...
+
+<span class="cm"># 列表推导式过滤（第5节）</span>
+pref = [d <span class="kw">for</span> d <span class="kw">in</span> hits <span class="kw">if</span> <span class="st">"safetensors"</span> <span class="kw">in</span> [p.lower() <span class="kw">for</span> p <span class="kw">in</span> d.parts]]</code></pre>
+</div>
+
+<h3>13.2 s1_read_header.py：with、json、循环、f-string、lambda 排序</h3>
+<div class="real">
+<pre><code><span class="kw">def</span> read_header(path: Path):
+    <span class="kw">with</span> open(path, <span class="st">"rb"</span>) <span class="kw">as</span> f:              <span class="cm"># with 打开二进制文件</span>
+        (n,) = struct.unpack(<span class="st">"&lt;Q"</span>, f.read(<span class="num">8</span>))  <span class="cm"># 元组解包，读8字节</span>
+        head = json.loads(f.read(n))          <span class="cm"># JSON 字符串 → dict</span>
+    head.pop(<span class="st">"__metadata__"</span>, <span class="kw">None</span>)
+    <span class="kw">return</span> head
+
+<span class="kw">for</span> fp <span class="kw">in</span> files:                            <span class="cm"># for...in 遍历列表</span>
+    head = read_header(fp)
+    <span class="kw">for</span> k, v <span class="kw">in</span> head.items():                <span class="cm"># dict.items() 取键值</span>
+        cnt = prod(v[<span class="st">"shape"</span>])             <span class="cm"># 字典取 shape，math.prod 连乘</span>
+        total_params += cnt
+        total_bytes += cnt * DTYPE_BYTES.get(v[<span class="st">"dtype"</span>], <span class="num">2</span>)  <span class="cm"># .get 默认值</span>
+
+<span class="cm"># 按参数量降序取前12，lambda 做排序键</span>
+<span class="kw">for</span> k, v <span class="kw">in</span> sorted(buckets.items(), key=<span class="kw">lambda</span> x: -x[<span class="num">1</span>])[:<span class="num">12</span>]:
+    print(f<span class="st">"  {k:32s} {v/1e6:9.1f} M"</span>)        <span class="cm"># f-string 占宽对齐</span></code></pre>
+</div>
+
+<h3>13.3 s3_chat.py：默认参数、对象、解包、try、while、生成器</h3>
+<div class="real">
+<pre><code><span class="kw">def</span> load(key, four_bit=<span class="kw">False</span>):            <span class="cm"># 默认参数</span>
+    tok = AutoTokenizer.from_pretrained(path)   <span class="cm"># 类方法造对象</span>
+    kw = dict(dtype=torch.bfloat16)
+    model = cls.from_pretrained(path, **kw).eval() <span class="cm"># **kw 解包 + 调 .eval()</span>
+    <span class="kw">return</span> tok, model                      <span class="cm"># 多返回值</span>
+
+<span class="kw">while</span> <span class="kw">True</span>:                              <span class="cm"># 死循环聊天</span>
+    <span class="kw">try</span>:
+        q = input(<span class="st">"你 &gt; "</span>).strip()
+    <span class="kw">except</span> (EOFError, KeyboardInterrupt):    <span class="cm"># 异常捕获</span>
+        <span class="kw">break</span>
+    history.append({<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: q})  <span class="cm"># dict 塞进 list</span>
+
+<span class="cm"># 流式输出：streamer 是个可迭代对象，for 逐个取 token 片段</span>
+<span class="kw">for</span> chunk <span class="kw">in</span> streamer:
+    buf += chunk
+    print(chunk, end=<span class="st">""</span>, flush=<span class="kw">True</span>)</code></pre>
+</div>
+
+<div class="box ok">
+  <div class="t">怎么用这份内容</div>
+  <p>每学完一节，回到对应真实脚本找到那一行，确认自己能说出它在干嘛。语法不需要背，靠"在真实代码里反复见到"自然记住。看不懂的语法点回到本目录查，比从头看一本厚书高效。</p>
+</div>
+
+<div class="foot">
+  Python 学习内容 · 面向会 JS/Vue、目标读懂本地 SLM 脚本 · 配套脚本 E:\SLM\test\python\scripts\
+</div>
+
+</div>
+</body>
+</html>

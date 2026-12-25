@@ -1,0 +1,139 @@
+/* 可发现性层
+   来源：browser/index.html 第 990-1126 行（迁移时原样搬运，未改一个字符） */
+/* ==================================================================
+   可发现性层（discoverability）
+   动机：页面"有什么"看得见，但"下一步点哪 / 按钮为什么是灰的 /
+   折叠卡里装了什么"全靠猜。这一层把每个下一步都写成看得见的提示。
+   ================================================================== */
+
+/* ---------- 1. 任务流程步骤条（工作台顶部的"①→②→③"，可点跳转）---------- */
+.flowbar { display: flex; align-items: stretch; gap: 7px; flex-wrap: wrap; flex: 0 0 auto; padding: 10px 12px; }
+.fstep {
+  flex: 1 1 176px; min-width: 156px; text-align: left; cursor: pointer; font: inherit;
+  display: flex; align-items: center; gap: 9px; padding: 8px 11px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--panel-2); color: var(--text-2);
+  transition: border-color .15s, background .15s, transform .12s, box-shadow .15s;
+}
+.fstep:hover { border-color: var(--accent); transform: translateY(-1px); }
+.fstep .no {
+  flex: 0 0 auto; width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 10px/1 var(--mono); border: 1px solid var(--border-2); background: var(--panel); color: var(--muted);
+}
+.fstep .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fstep .tx b { font-size: 11.5px; font-weight: 650; letter-spacing: .2px; }
+.fstep .tx span { font-size: 10px; color: var(--muted); line-height: 1.48; }
+.fstep.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); box-shadow: 0 0 24px -13px var(--accent); }
+.fstep.on .no { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.fstep.on .tx span { color: color-mix(in srgb, var(--accent) 60%, var(--muted)); }
+.fstep.done { border-color: color-mix(in srgb, var(--ok) 34%, transparent); }
+.fstep.done .no { border-color: color-mix(in srgb, var(--ok) 45%, transparent); background: var(--ok-soft); color: var(--ok); font-size: 0; }
+.fstep.done .no::after { content: "\2713"; font-size: 11px; }
+.fstep.warn { border-color: color-mix(in srgb, var(--warn) 42%, transparent); background: var(--warn-soft); }
+.fstep.warn .no { border-color: color-mix(in srgb, var(--warn) 48%, transparent); background: var(--panel); color: var(--warn); }
+.farrow { flex: 0 0 auto; align-self: center; color: var(--border-2); font-size: 11px; }
+
+/* ---------- 2. 「该点这里」的脉冲引导环 ---------- */
+@keyframes cuePulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 52%, transparent); }
+  70%  { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+.cue { animation: cuePulse 1.8s ease-out infinite; border-color: var(--accent) !important; }
+.cue:disabled { animation: none; border-color: var(--border-2) !important; }
+@media (prefers-reduced-motion: reduce) { .cue { animation: none; } }
+
+/* ---------- 3. 灰按钮原因条（为什么点不动 + 下一步该点哪）---------- */
+/* 用 block + 绝对定位的箭头，而不是 flex：
+   flex 会把"文字 + 内联按钮"切成互不相让的几个 item，窄侧栏里必溢出。 */
+.gate {
+  position: relative; margin-top: 8px; padding: 7px 10px 7px 24px; border-radius: 7px;
+  font-size: 11px; line-height: 1.62;
+  border: 1px dashed color-mix(in srgb, var(--warn) 42%, transparent); background: var(--warn-soft); color: var(--warn);
+}
+.gate::before { content: "\25B8"; position: absolute; left: 10px; top: 7px; opacity: .85; }
+.gate.ready { border-style: solid; border-color: color-mix(in srgb, var(--ok) 34%, transparent); background: var(--ok-soft); color: var(--ok); }
+.gate.ready::before { content: "\2713"; }
+.gate .lnk {
+  background: none; border: 0; padding: 0; font: inherit; cursor: pointer; display: inline;
+  color: inherit; font-weight: 700; border-bottom: 1px solid currentColor;
+}
+.gate .lnk:hover { opacity: .78; }
+
+/* ---------- 4. 卡片副标题（这张卡/这一步是干什么的）---------- */
+.card .csub { display: block; margin: 4px 0 0; font-size: 10.5px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); line-height: 1.55; }
+.card > h2.has-sub { flex-wrap: wrap; }
+.card > h2.has-sub .csub { flex: 0 0 100%; width: 100%; box-sizing: border-box; margin: 3px 0 0; padding-left: 25px; }
+
+/* ---------- 5. 折叠卡摘要（里面有东西 + 还剩几步）---------- */
+details.collapse > summary::after { margin-left: 6px; }
+details.collapse > summary .sum {
+  margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 10px; font-weight: 600; font-family: var(--mono); letter-spacing: .2px;
+  color: var(--accent); text-transform: none;
+}
+details.collapse[open] > summary .sum { color: var(--muted); }
+
+/* ---------- 6. 索引墙：能力筛选 + 搜索 ---------- */
+.wall-filter {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 9px 11px; border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 5%, var(--panel)), var(--panel) 58%);
+}
+.wall-filter .lab { font-size: 9.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); }
+.wall-filter .sep { width: 1px; height: 17px; background: var(--border-2); }
+.fbtnwrap { display: flex; gap: 6px; flex-wrap: wrap; }
+.fbtn {
+  cursor: pointer; font: inherit; font-size: 11px; padding: 5px 10px; border-radius: 999px;
+  border: 1px solid var(--border-2); background: var(--panel-2); color: var(--text-2);
+  transition: border-color .15s, background .15s, color .15s;
+}
+.fbtn:hover { border-color: var(--accent); color: var(--accent); }
+.fbtn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+.fbtn u { text-decoration: none; font-family: var(--mono); font-size: 9.5px; opacity: .75; margin-left: 3px; }
+.wall-search { flex: 1 1 180px; min-width: 140px; max-width: 300px; margin-left: auto; }
+.wall-search input {
+  width: 100%; padding: 6px 11px; font-size: 11.5px; font-family: inherit;
+  border: 1px solid var(--border-2); border-radius: 999px; background: var(--panel-2); color: var(--text);
+}
+.wall-search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.wall-none { text-align: center; padding: 30px 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+/* ---------- 7. 索引墙卡片：主用途徽章 + 整宽 CTA ---------- */
+.mcard { position: relative; }
+.mcard .badge {
+  position: absolute; top: 8px; right: 8px; font-size: 9px; font-weight: 700; letter-spacing: .4px;
+  padding: 2px 6px; border-radius: 999px; border: 1px solid var(--hud-line);
+  background: var(--accent-soft); color: var(--accent); font-family: var(--mono);
+}
+.mcard .badge.w { border-color: color-mix(in srgb, var(--warn) 42%, transparent); background: var(--warn-soft); color: var(--warn); }
+.mcard .cta {
+  margin-top: 2px; padding: 6px 9px; border-radius: 7px; text-align: center;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 11px; font-weight: 650; letter-spacing: .3px;
+  border: 1px solid var(--hud-line); background: var(--accent-soft); color: var(--accent);
+  transition: background .15s, color .15s, border-color .15s;
+}
+.mcard:hover:not(:disabled) .cta { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.mcard:hover:not(:disabled) .cta::after { content: "\25B8"; }
+.mcard.off .cta { border-color: var(--border-2); background: var(--panel-2); color: var(--muted); }
+/* 徽章占了右上角，标题得让开，不然长名字会钻到徽章底下 */
+.mcard .t { padding-right: 72px; }
+
+/* ---------- 8. 字幕台用法三步 ---------- */
+.cap-how { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.cap-how i {
+  font-style: normal; font-size: 10.5px; padding: 4px 9px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--panel-2); color: var(--text-2);
+}
+.cap-how i b { color: var(--accent); font-family: var(--mono); font-size: 9.5px; margin-right: 4px; }
+.cap-how i.done { border-color: color-mix(in srgb, var(--ok) 34%, transparent); background: var(--ok-soft); color: var(--ok); }
+.cap-how i.done b { color: var(--ok); }
+
+/* ---------- 窄屏兜底 ---------- */
+@media (max-width: 1080px) {
+  .cap-stage { grid-template-columns: minmax(0, 1fr); }
+  .cap-list { max-height: 168px; }
+  .cap-tune { grid-template-columns: minmax(0, 1fr); }
+  .fstep { flex: 1 1 100%; }
+  .farrow { display: none; }
+}

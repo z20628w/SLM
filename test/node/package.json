@@ -1,0 +1,14 @@
+{
+  "name": "slm-test-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地 ONNX 小模型 Node.js 验证脚本（transformers.js）",
+  "scripts": {
+    "test": "node test.mjs",
+    "list": "node test.mjs --list"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0"
+  }
+}

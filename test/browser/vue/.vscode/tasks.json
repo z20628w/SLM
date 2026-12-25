@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "启动模型测试服务 (端口 8787)",
+      "detail": "启动后浏览器打开 http://localhost:8787 —— 本页不能用 Live Server 打开",
+      "type": "shell",
+      "command": "node",
+      "args": ["browser/server.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": { "instanceLimit": 1 },
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "校验模型文件完整性",
+      "detail": "核对 ONNX 主文件声明的外部分片是否齐全（能抓出漏下的大分片）",
+      "type": "shell",
+      "command": "node",
+      "args": ["verify.mjs"],
+      "options": { "cwd": "${workspaceFolder}/node" },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "三模型冒烟测试",
+      "detail": "CPU 端到端推理，0.8B/2B 约 5 秒，4B 约 8 秒",
+      "type": "shell",
+      "command": "node",
+      "args": ["test.mjs"],
+      "options": { "cwd": "${workspaceFolder}/node" },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "列出已登记模型",
+      "detail": "看清单与体积，不加载模型",
+      "type": "shell",
+      "command": "node",
+      "args": ["test.mjs", "--list"],
+      "options": { "cwd": "${workspaceFolder}/node" },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    }
+  ]
+}

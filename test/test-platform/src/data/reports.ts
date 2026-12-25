@@ -1,0 +1,252 @@
+import type { ReportCase } from '@/types'
+
+// 报告中心 mock 数据（文档第 7 节证据链 + 第 12 节失败归因）
+// 证据级别遵循第 8 节：L1 确定性 / L2 证据型(含模型辅助) / L3 推测型
+
+export const reports: ReportCase[] = [
+  {
+    id: 'ORDER-001',
+    project: 'mall-A',
+    version: '1.28.0',
+    environment: 'test',
+    executor: 'playwright-web-driver',
+    time: '2026-10-12T14:32:08',
+    scenario: 'order_cross_check',
+    // 步骤证据链：每一步都有操作、URL、DOM、请求、截图
+    steps: [
+      { index: 1, action: 'c_side.login', url: 'https://c.example.test/login', dom_text: '登录成功', screenshot: 'reports/cases/ORDER-001/c_login.png' },
+      { index: 2, action: 'c_side.create_order', url: 'https://c.example.test/order/submit', network: { method: 'POST', url: '/api/order/create', status: 200, duration_ms: 312 }, dom_text: 'order_id = ORDER-001', screenshot: 'reports/cases/ORDER-001/c_create.png' },
+      { index: 3, action: 'c_side.pay', url: 'https://c.example.test/pay', network: { method: 'POST', url: '/api/order/pay', status: 200, duration_ms: 540 }, dom_text: '支付成功', screenshot: 'reports/cases/ORDER-001/c_pay.png' },
+      { index: 4, action: 'b_side.login', url: 'https://admin.example.test/login', dom_text: 'admin 登录成功' },
+      { index: 5, action: 'b_side.search_order_by_order_id', url: 'https://admin.example.test/order?q=ORDER-001', network: { method: 'GET', url: '/api/admin/order/detail', status: 200, duration_ms: 88 }, dom_text: '列表命中 1 条', screenshot: 'reports/cases/ORDER-001/b_list.png' },
+      { index: 6, action: 'b_side.open_order_detail', url: 'https://admin.example.test/order/ORDER-001', dom_selector: '#amount', dom_text: '99.9', network: { method: 'GET', url: '/api/admin/order/detail', status: 200, duration_ms: 95 }, screenshot: 'reports/cases/ORDER-001/b_detail.png', console_errors: [] },
+    ],
+    assertions: [
+      { id: 'A011', name: 'order_exists_in_b_side', rule: 'b_api_order != null', sources: [{ source_type: 'b_api', path: '/api/admin/order/detail', value: 'ORDER-001' }], result: 'pass', evidence: ['reports/cases/ORDER-001/b_list.png'], confidence: 'deterministic' },
+      { id: 'A012', name: 'b_side_order_amount_consistent', rule: 'b_api_amount == c_api_amount == expected_amount', sources: [{ source_type: 'c_api', path: '/api/order/detail', value: 99.9 }, { source_type: 'b_api', path: '/api/admin/order/detail', value: 99.9 }, { source_type: 'expected', value: 99.9 }], result: 'pass', evidence: ['reports/cases/ORDER-001/b_detail.png'], confidence: 'deterministic' },
+      { id: 'A013', name: 'b_side_ui_amount_format_correct', rule: "b_ui_amount_text == expected_ui_amount_text ('¥99.90')", sources: [{ source_type: 'b_ui', path: '#amount', value: '99.9' }, { source_type: 'expected', value: '¥99.90' }], result: 'fail', evidence: ['reports/cases/ORDER-001/b_detail.png', 'dom_text: 99.9'], confidence: 'deterministic' },
+    ],
+    // 失败归因（文档第 12 节）：确定性失败，定位到 B 端 UI 格式化
+    failure: {
+      case_id: 'ORDER-001',
+      failure_type: 'data_display_inconsistency',
+      severity: 'high',
+      evidence: { c_api_amount: 99.9, b_api_amount: 99.9, b_ui_amount_text: '99.9', expected_ui_amount_text: '¥99.90' },
+      classification: [
+        { rule: 'b_api_amount == c_api_amount', result: 'pass' },
+        { rule: 'b_ui_amount_text == expected_ui_amount_text', result: 'fail' },
+      ],
+      suspected_layer: ['b_side_ui_formatting'],
+      not_suspected: ['c_side_api', 'b_side_api', 'payment_gateway'],
+      suggested_next_steps: [
+        '检查 B 端前端金额格式化函数',
+        '检查列表页和详情页是否使用不同格式化函数',
+        '增加金额格式快照测试',
+      ],
+      confidence: 'high',
+    },
+    evidence_level: 'L1',
+    blocking: true,
+    human_review_required: false,
+  },
+  {
+    id: 'ORDER-002',
+    project: 'mall-A',
+    version: '1.28.0',
+    environment: 'test',
+    executor: 'playwright-web-driver',
+    time: '2026-10-12T14:35:40',
+    scenario: 'order_cross_check',
+    steps: [
+      { index: 1, action: 'c_side.login', url: 'https://c.example.test/login', dom_text: '登录成功' },
+      { index: 2, action: 'c_side.create_order', network: { method: 'POST', url: '/api/order/create', status: 200, duration_ms: 298 }, dom_text: 'order_id = ORDER-002' },
+      { index: 3, action: 'c_side.pay', network: { method: 'POST', url: '/api/order/pay', status: 200, duration_ms: 502 }, dom_text: '支付成功' },
+      { index: 4, action: 'b_side.search_order_by_order_id', network: { method: 'GET', url: '/api/admin/order/detail', status: 200, duration_ms: 76 }, dom_text: '列表命中 1 条' },
+      { index: 5, action: 'b_side.open_order_detail', dom_selector: '#amount', dom_text: '¥99.90', network: { method: 'GET', url: '/api/admin/order/detail', status: 200, duration_ms: 91 } },
+    ],
+    assertions: [
+      { id: 'A021', name: 'order_exists_in_b_side', rule: 'b_api_order != null', sources: [{ source_type: 'b_api', path: '/api/admin/order/detail', value: 'ORDER-002' }], result: 'pass', confidence: 'deterministic' },
+      { id: 'A022', name: 'b_side_order_amount_consistent', rule: 'b_api_amount == c_api_amount == expected_amount', sources: [{ source_type: 'c_api', value: 99.9 }, { source_type: 'b_api', value: 99.9 }, { source_type: 'expected', value: 99.9 }], result: 'pass', confidence: 'deterministic' },
+      { id: 'A023', name: 'b_side_ui_amount_format_correct', rule: "b_ui_amount_text == '¥99.90'", sources: [{ source_type: 'b_ui', path: '#amount', value: '¥99.90' }], result: 'pass', confidence: 'deterministic' },
+    ],
+    evidence_level: 'L1',
+    blocking: false,
+    human_review_required: false,
+  },
+  {
+    id: 'TICKET-001',
+    project: 'ticket-B',
+    version: '2.4.0',
+    environment: 'test',
+    executor: 'playwright-web-driver',
+    time: '2026-10-12T15:01:12',
+    scenario: 'ticket_create_check',
+    steps: [
+      { index: 1, action: 'c_side.login', url: 'https://c-ticket.example.test/login', dom_text: '登录成功' },
+      { index: 2, action: 'c_side.create_ticket', network: { method: 'POST', url: '/api/ticket/create', status: 200, duration_ms: 210 }, dom_text: 'ticket_id = TK-7788' },
+      { index: 3, action: 'b_side.login', url: 'https://admin-ticket.example.test/login', dom_text: 'agent 登录成功' },
+      { index: 4, action: 'b_side.search_ticket', network: { method: 'GET', url: '/api/admin/ticket/detail', status: 200, duration_ms: 64 }, dom_selector: '.ticket-status', dom_text: 'OPEN' },
+    ],
+    assertions: [
+      { id: 'B011', name: 'ticket_exists_in_b_side', rule: 'b_api_ticket != null', sources: [{ source_type: 'b_api', path: '/api/admin/ticket/detail', value: 'TK-7788' }], result: 'pass', confidence: 'deterministic' },
+      { id: 'B012', name: 'b_side_ticket_visible', rule: "b_ui_status_text == 'OPEN'", sources: [{ source_type: 'b_ui', path: '.ticket-status', value: 'OPEN' }], result: 'pass', confidence: 'deterministic' },
+    ],
+    evidence_level: 'L1',
+    blocking: false,
+    human_review_required: false,
+  },
+
+  // ===== 历史运行记录（供质量大盘的失败趋势图聚合；日期 10-08 ~ 10-11）=====
+  {
+    id: 'ORDER-003',
+    project: 'mall-A',
+    version: '1.27.0',
+    environment: 'test',
+    executor: 'playwright-web-driver',
+    time: '2026-10-08T09:15:00',
+    scenario: 'order_cross_check',
+    steps: [
+      { index: 1, action: 'c_side.login', dom_text: '登录成功' },
+      { index: 2, action: 'b_side.open_order_detail', dom_selector: '#amount', dom_text: '99.9' },
+    ],
+    assertions: [
+      { id: 'A031', name: 'order_exists_in_b_side', rule: 'b_api_order != null', sources: [{ source_type: 'b_api', path: '/api/admin/order/detail', value: 'ORDER-003' }], result: 'pass', confidence: 'deterministic' },
+      { id: 'A032', name: 'b_side_ui_amount_format_correct', rule: "b_ui_amount_text == '¥99.90'", sources: [{ source_type: 'b_ui', path: '#amount', value: '99.9' }, { source_type: 'expected', value: '¥99.90' }], result: 'fail', confidence: 'deterministic' },
+    ],
+    failure: {
+      case_id: 'ORDER-003',
+      failure_type: 'data_display_inconsistency',
+      severity: 'high',
+      evidence: { c_api_amount: 99.9, b_api_amount: 99.9, b_ui_amount_text: '99.9', expected_ui_amount_text: '¥99.90' },
+      classification: [
+        { rule: 'b_api_amount == c_api_amount', result: 'pass' },
+        { rule: 'b_ui_amount_text == expected_ui_amount_text', result: 'fail' },
+      ],
+      suspected_layer: ['b_side_ui_formatting'],
+      not_suspected: ['c_side_api', 'b_side_api', 'payment_gateway'],
+      suggested_next_steps: ['检查 B 端前端金额格式化函数', '增加金额格式快照测试'],
+      confidence: 'high',
+    },
+    evidence_level: 'L1',
+    blocking: true,
+    human_review_required: false,
+  },
+  {
+    id: 'ORDER-004',
+    project: 'mall-A',
+    version: '1.28.0',
+    environment: 'test',
+    executor: 'playwright-web-driver',
+    time: '2026-10-09T11:02:31',
+    scenario: 'order_cross_check',
+    steps: [
+      { index: 1, action: 'c_side.login', dom_text: '登录成功' },
+      { index: 2, action: 'b_side.open_order_detail', dom_selector: '#amount', dom_text: '¥99.90' },
+    ],
+    assertions: [
+      { id: 'A041', name: 'order_exists_in_b_side', rule: 'b_api_order != null', sources: [{ source_type: 'b_api', path: '/api/admin/order/detail', value: 'ORDER-004' }], result: 'pass', confidence: 'deterministic' },
+      { id: 'A042', name: 'b_side_ui_amount_format_correct', rule: "b_ui_amount_text == '¥99.90'", sources: [{ source_type: 'b_ui', path: '#amount', value: '¥99.90' }], result: 'pass', confidence: 'deterministic' },
+    ],
+    evidence_level: 'L1',
+    blocking: false,
+    human_review_required: false,
+  },
+  {
+    id: 'TICKET-002',
+    project: 'ticket-B',
+    version: '2.3.0',
+    environment: 'test',
+    executor: 'playwright-web-driver',
+    time: '2026-10-09T16:40:05',
+    scenario: 'ticket_create_check',
+    steps: [
+      { index: 1, action: 'c_side.login', dom_text: '登录成功' },
+      { index: 2, action: 'b_side.search_ticket', dom_selector: '.ticket-status', dom_text: 'OPEN' },
+    ],
+    assertions: [
+      { id: 'B021', name: 'ticket_exists_in_b_side', rule: 'b_api_ticket != null', sources: [{ source_type: 'b_api', path: '/api/admin/ticket/detail', value: 'TK-7700' }], result: 'pass', confidence: 'deterministic' },
+      { id: 'B022', name: 'b_side_ticket_visible', rule: "b_ui_status_text == 'OPEN'", sources: [{ source_type: 'b_ui', path: '.ticket-status', value: 'OPEN' }], result: 'pass', confidence: 'deterministic' },
+    ],
+    evidence_level: 'L1',
+    blocking: false,
+    human_review_required: false,
+  },
+  {
+    id: 'ORDER-005',
+    project: 'mall-A',
+    version: '1.27.2',
+    environment: 'test',
+    executor: 'playwright-web-driver',
+    time: '2026-10-10T10:18:44',
+    scenario: 'order_cross_check',
+    steps: [
+      { index: 1, action: 'c_side.login', dom_text: '登录成功' },
+      { index: 2, action: 'b_side.open_order_detail', dom_selector: '#amount', dom_text: '99.9' },
+    ],
+    assertions: [
+      { id: 'A051', name: 'order_exists_in_b_side', rule: 'b_api_order != null', sources: [{ source_type: 'b_api', path: '/api/admin/order/detail', value: 'ORDER-005' }], result: 'pass', confidence: 'deterministic' },
+      { id: 'A052', name: 'b_side_ui_amount_format_correct', rule: "b_ui_amount_text == '¥99.90'", sources: [{ source_type: 'b_ui', path: '#amount', value: '99.9' }, { source_type: 'expected', value: '¥99.90' }], result: 'fail', confidence: 'deterministic' },
+    ],
+    failure: {
+      case_id: 'ORDER-005',
+      failure_type: 'data_display_inconsistency',
+      severity: 'high',
+      evidence: { c_api_amount: 99.9, b_api_amount: 99.9, b_ui_amount_text: '99.9', expected_ui_amount_text: '¥99.90' },
+      classification: [
+        { rule: 'b_api_amount == c_api_amount', result: 'pass' },
+        { rule: 'b_ui_amount_text == expected_ui_amount_text', result: 'fail' },
+      ],
+      suspected_layer: ['b_side_ui_formatting'],
+      not_suspected: ['c_side_api', 'b_side_api', 'payment_gateway'],
+      suggested_next_steps: ['检查 B 端前端金额格式化函数', '增加金额格式快照测试'],
+      confidence: 'high',
+    },
+    evidence_level: 'L1',
+    blocking: true,
+    human_review_required: false,
+  },
+  {
+    id: 'TICKET-003',
+    project: 'ticket-B',
+    version: '2.4.0',
+    environment: 'test',
+    executor: 'playwright-web-driver',
+    time: '2026-10-10T14:22:10',
+    scenario: 'ticket_create_check',
+    steps: [
+      { index: 1, action: 'c_side.login', dom_text: '登录成功' },
+      { index: 2, action: 'b_side.search_ticket', dom_selector: '.ticket-status', dom_text: 'OPEN' },
+    ],
+    assertions: [
+      { id: 'B031', name: 'ticket_exists_in_b_side', rule: 'b_api_ticket != null', sources: [{ source_type: 'b_api', path: '/api/admin/ticket/detail', value: 'TK-7790' }], result: 'pass', confidence: 'deterministic' },
+      { id: 'B032', name: 'b_side_ticket_visible', rule: "b_ui_status_text == 'OPEN'", sources: [{ source_type: 'b_ui', path: '.ticket-status', value: 'OPEN' }], result: 'pass', confidence: 'deterministic' },
+    ],
+    evidence_level: 'L1',
+    blocking: false,
+    human_review_required: false,
+  },
+  {
+    id: 'ORDER-006',
+    project: 'mall-A',
+    version: '1.28.0',
+    environment: 'test',
+    executor: 'playwright-web-driver',
+    time: '2026-10-11T15:05:33',
+    scenario: 'order_cross_check',
+    steps: [
+      { index: 1, action: 'c_side.login', dom_text: '登录成功' },
+      { index: 2, action: 'b_side.open_order_detail', dom_selector: '#amount', dom_text: '¥99.90' },
+    ],
+    assertions: [
+      { id: 'A061', name: 'order_exists_in_b_side', rule: 'b_api_order != null', sources: [{ source_type: 'b_api', path: '/api/admin/order/detail', value: 'ORDER-006' }], result: 'pass', confidence: 'deterministic' },
+      { id: 'A062', name: 'b_side_ui_amount_format_correct', rule: "b_ui_amount_text == '¥99.90'", sources: [{ source_type: 'b_ui', path: '#amount', value: '¥99.90' }], result: 'pass', confidence: 'deterministic' },
+    ],
+    evidence_level: 'L1',
+    blocking: false,
+    human_review_required: false,
+  },
+]
+
+export function getReport(id: string): ReportCase | undefined {
+  return reports.find((r) => r.id === id)
+}

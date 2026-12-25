@@ -1,0 +1,197 @@
+/* 数据可视化大屏层
+   来源：browser/index.html 第 635-775 行（迁移时原样搬运，未改一个字符） */
+/* ==========================================================================
+   数据可视化大屏层
+   把"卡片堆叠、整页滚动的网页"改成"固定视口的三列监控大屏"：
+     · 整页不滚动（html/body overflow:hidden），三列各自内部滚动
+     · 顶栏是一条居中大标题横幅，左右各占一侧
+     · 面板统一发光描边 + 标题竖条 + HUD 角标
+     · 对话是主视觉，撑满中列剩余高度，滚动收在对话框内部
+   ========================================================================== */
+html, body { overflow: hidden; }
+
+/* ---------- 顶栏 → 大屏横幅 ---------- */
+.topbar {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+  padding: 9px 20px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 11%, transparent), transparent 72%),
+    color-mix(in srgb, var(--panel) 88%, transparent);
+}
+.brand { justify-self: start; }
+.brand-txt b { display: block; font: 700 11.5px/1.25 var(--mono); letter-spacing: 1.7px; color: var(--text); }
+.brand-txt i { display: block; font: 500 8.5px/1.3 var(--mono); letter-spacing: 1.3px; color: var(--muted); font-style: normal; }
+.banner { text-align: center; min-width: 0; }
+.banner h1 {
+  margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 5px; text-indent: 5px;
+  background: linear-gradient(180deg, var(--text) 30%, color-mix(in srgb, var(--glow) 80%, var(--text)));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.banner p { margin: 2px 0 0; font: 500 8.5px/1 var(--mono); letter-spacing: 2.6px; color: var(--muted); }
+.topbar-right { justify-self: end; }
+
+/* ---------- 三列大屏骨架 ---------- */
+.body {
+  display: grid; grid-template-columns: 306px minmax(0, 1fr) 340px;
+  gap: 10px; padding: 10px 12px 12px; min-height: 0; overflow: hidden;
+}
+.side, .main, .rail {
+  display: flex; flex-direction: column; gap: 10px;
+  min-height: 0; min-width: 0; padding: 1px;
+  overflow-y: auto; overflow-x: hidden; border: 0; background: none;
+}
+.main { background-image: none; }
+
+/* ---------- 面板：发光描边 ---------- */
+.card, .hcell, .metric {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 5%, var(--panel)), var(--panel) 58%);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+  box-shadow: 0 0 26px -18px color-mix(in srgb, var(--accent) 95%, transparent), var(--shadow);
+}
+.card-head h2::before, .card > h2::before {
+  content: ""; width: 3px; height: 11px; border-radius: 2px; flex: 0 0 auto;
+  background: linear-gradient(180deg, var(--glow), var(--accent-2));
+  box-shadow: 0 0 9px color-mix(in srgb, var(--glow) 85%, transparent);
+}
+.card-head h2, .card > h2 { letter-spacing: 1.1px; }
+
+/* ---------- 中列：对话是主视觉 ---------- */
+/* 中列优先"整屏装下、不滚动"，所以这里把所有可视块统一压一档高度；
+   装不下时仍然允许中列自身滚动（下面 .side/.main/.rail 的 overflow-y 兜底）。 */
+.main #gauge, .main #ctxRing, .main #radar { height: 156px; }
+.main .pipe-canvas { height: 84px; }
+.main #chart { height: 124px; }
+.main .chart-wrap.short canvas { height: 68px; }
+/* flex: 1 0 auto：加载视觉模型展开媒体区后内容会变高，若允许收缩（1 1 auto），
+   .composer 会溢出卡片并压进下方「吞吐遥测」的 #chart 区域，被后一个 z-index:1 的卡片盖住，
+   造成提示词输入框点不进。这里禁止收缩，让 .main 自身滚动兜底，并抬高对话卡层级。 */
+.output-card { flex: 1 0 auto; display: flex; flex-direction: column; min-height: 260px; z-index: 2; }
+.output-card .stream { flex: 1 1 auto; max-height: none; min-height: 150px; }
+.output-card.expanded {
+  position: fixed; inset: 10px; z-index: 80; margin: 0; min-height: 0;
+  /* 用一个超大 spread 的 box-shadow 当遮罩：不用额外 DOM，也不会和卡片的 HUD 角标 ::before 抢 */
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, .62), 0 0 46px -8px var(--accent);
+}
+.output-card.expanded .stream { max-height: none; }
+
+/* ---------- 对话卡内的提问输入：与对话集合为一体（README 6.32） ----------
+   输入从侧栏搬进对话卡底部 —— 对话式布局：上看历史、下接输入，不用左右横跳。
+   所有 id 原样保留（prompt / btnRun / btnStop / mediaField / runGate / runStatus …），
+   所以 JS 与验收脚本零改动；data-app="*" 让装配逻辑照旧看得见它。 */
+.composer {
+  margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+  display: flex; flex-direction: column; gap: 9px; flex: 0 0 auto;
+  position: relative; z-index: 1;
+}
+.composer .gate, .composer .status { margin-top: 0; }
+.composer-media { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; }
+.composer-media > .seg { flex: 0 0 auto; margin: 0; }
+.composer-media .mini-state { font-size: 10px; color: var(--muted); font-family: var(--mono); }
+.composer-media #paneImage,
+.composer-media #paneVideo { flex: 1 1 100%; }
+.composer-row { display: flex; gap: 8px; align-items: flex-end; }
+.composer-row #prompt { flex: 1 1 auto; min-height: 46px; max-height: 132px; }
+.composer-act { display: flex; flex-direction: column; gap: 6px; flex: 0 0 auto; }
+.composer-act button { white-space: nowrap; }
+
+/* ---------- 右列 ---------- */
+.rail .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.rail .metric { padding: 9px 10px; }
+.rail .metric .v { font-size: 18px; }
+.rail .bar-row { grid-template-columns: 94px 1fr; }
+.rail .bar-sub { display: none; }
+.rail .runs { max-height: none; }
+.rail #treemap { height: 178px; }
+
+/* ---------- 可折叠面板（大屏里把"占地大又不常用"的卡收起来） ---------- */
+details.collapse > summary {
+  list-style: none; cursor: pointer; user-select: none;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase;
+  color: var(--muted); display: flex; align-items: center; gap: 7px;
+}
+details.collapse > summary::-webkit-details-marker { display: none; }
+details.collapse > summary::before {
+  content: ""; width: 3px; height: 11px; border-radius: 2px; flex: 0 0 auto;
+  background: linear-gradient(180deg, var(--glow), var(--accent-2));
+  box-shadow: 0 0 9px color-mix(in srgb, var(--glow) 85%, transparent);
+}
+details.collapse > summary::after { content: "▸"; margin-left: auto; font-size: 10px; }
+details.collapse[open] > summary { margin-bottom: 10px; }
+details.collapse[open] > summary::after { content: "▾"; }
+details.collapse > summary:hover { color: var(--accent); }
+
+/* ---------- 背景：深空网格 + 暗角 ---------- */
+.app { position: relative; }
+.app::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 9%, transparent) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(132% 112% at 50% 0%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(132% 112% at 50% 0%, #000 30%, transparent 80%);
+}
+.app > * { position: relative; z-index: 1; }
+
+/* ---------- 窄屏兜底：退回单列 + 允许整页滚动 ---------- */
+@media (max-width: 1280px) {
+  .body { grid-template-columns: 274px minmax(0, 1fr) 300px; }
+}
+@media (max-width: 1080px) {
+  html, body { overflow: auto; }
+  .app { height: auto; min-height: 100vh; }
+  .body { grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .side, .main, .rail { overflow-y: visible; }
+  .output-card { min-height: 420px; }
+}
+
+/* ---------- 窄屏顶栏：品牌 / 横幅 / 胶囊三块不再互相压字 ----------
+   原来 .topbar 固定三列 1fr auto 1fr，窄屏时中间横幅标题不会收缩，
+   左右两块被挤到重叠（实测 900px 下 LOCAL SLM 与中文标题叠在一起）。
+   这里改成「品牌 + 状态胶囊一行、横幅独占一行」，小屏再隐去品牌英文副标题。 */
+@media (max-width: 980px) {
+  .topbar {
+    display: flex; flex-wrap: wrap; gap: 8px 12px;
+    padding: 9px 14px;
+  }
+  .brand { flex: 0 1 auto; }
+  .topbar-right { flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
+  .banner { flex: 1 1 100%; order: 3; text-align: left; }
+  .banner h1 { font-size: 15px; letter-spacing: 2px; }
+  .banner p { letter-spacing: 1px; white-space: normal; }
+}
+@media (max-width: 640px) {
+  .brand-txt, .banner p, #pillCtx { display: none; }
+  .topbar-right .pill { font-size: 10px; padding: 4px 7px; }
+}
+
+/* ---------- 抠图 / 透明 PNG 面板 ---------- */
+.matting-body { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 14px; }
+.matting-controls { display: flex; flex-direction: column; gap: 10px; }
+.matting-field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.matting-field input[type="file"] { width: 100%; font-size: 12px; }
+.matting-row { display: flex; gap: 8px; }
+.matting-row label { flex: 1; font-size: 11px; color: var(--muted); }
+.matting-row select {
+  width: 100%; margin-top: 4px; padding: 6px 8px; border: 1px solid var(--border);
+  border-radius: 7px; background: var(--panel-2); color: var(--text); font: inherit; font-size: 12px;
+}
+.matting-previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.matting-previews figure { margin: 0; }
+.matting-previews figcaption { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+.matting-stage {
+  height: 260px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); border-radius: 9px; overflow: hidden; background: var(--panel-2);
+}
+.matting-stage img, .matting-stage canvas { max-width: 100%; max-height: 100%; object-fit: contain; }
+.matting-stage.checker {
+  background-image: conic-gradient(
+    color-mix(in srgb, var(--muted) 25%, transparent) 25%, transparent 0 50%,
+    color-mix(in srgb, var(--muted) 25%, transparent) 0 75%, transparent 0
+  );
+  background-size: 16px 16px;
+}
+@media (max-width: 1080px) {
+  .matting-body, .matting-previews { grid-template-columns: minmax(0, 1fr); }
+}
+

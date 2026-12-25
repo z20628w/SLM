@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-14T01:22:52.455Z",
+  "quotes": {
+    "claude-fable-5-2-dev": {
+      "sourceId": "claude-fable-5-2",
+      "kind": "token",
+      "input": 58.4,
+      "output": 292,
+      "cache": 1.46
+    },
+    "claude-opus-5-5-dev": {
+      "sourceId": "claude-opus-5-5",
+      "kind": "token",
+      "input": 29.2,
+      "output": 146,
+      "cache": 1.46
+    },
+    "claude-sonnet-5-5-dev": {
+      "sourceId": "claude-sonnet-5-5",
+      "kind": "token",
+      "input": 14.6,
+      "output": 73,
+      "cache": 0.73
+    },
+    "deepseek-v4-1-flash-261017": {
+      "sourceId": "deepseek-v4-1-flash-261017",
+      "kind": "token",
+      "input": 1.088252829,
+      "output": 4.353011316,
+      "cache": 0.02176505658
+    },
+    "gpt-image-2.6-flare": {
+      "sourceId": "gpt-image-2.6-flare",
+      "kind": "token",
+      "input": 36.5,
+      "output": 219,
+      "cache": 9.125
+    },
+    "gpt-image-2.6-sunburst": {
+      "sourceId": "gpt-image-2.6-sunburst",
+      "kind": "token",
+      "input": 36.5,
+      "output": 219,
+      "cache": 9.125
+    },
+    "doubao-seedance-2-5-260628": {
+      "sourceId": "doubao-seedance-2-5-260628",
+      "kind": "token",
+      "input": 75.358728258,
+      "output": 75.358728258,
+      "cache": 75.358728258
+    }
+  }
+}

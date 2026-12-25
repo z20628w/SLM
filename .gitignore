@@ -1,0 +1,34 @@
+# ===== 模型权重（约 75.7 GB；配置/模型卡/许可证照常入库，权重还原见 模型说明.md）=====
+*.safetensors
+*.gguf
+*.onnx
+*.onnx_data
+*.onnx_data_*
+model/**/.git/
+
+# 模型原仓自带的 .gitattributes 会把 tokenizer.json 等文本误标为 LFS
+model/**/.gitattributes
+
+# ===== 依赖与构建产物 =====
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# ===== 临时文件、调试输出与运行日志 =====
+*.log
+*.out
+*_profile/
+__pycache__/
+*.pyc
+.DS_Store
+test/python/out/
+test/browser/checks/_snap_*.json
+test/browser/checks/_snap_diff.txt
+
+# ===== 第三方 ONNX Runtime wasm 运行时（约 74 MB）=====
+test/browser/vue/public/ort/
+
+# ===== 本地工作区运行态数据 =====
+.workbuddy/

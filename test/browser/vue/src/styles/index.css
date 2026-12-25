@@ -1,0 +1,8 @@
+/* SLM 测试台样式总入口
+   顺序即原 index.html <style> 内的先后顺序 —— 后写的覆盖先写的，不能调。 */
+@import "./base.css";
+@import "./layout.css";
+@import "./hud.css";
+@import "./bigscreen.css";
+@import "./modelbench.css";
+@import "./discoverability.css";

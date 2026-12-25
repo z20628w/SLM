@@ -1,0 +1,44 @@
+[
+  {
+    "id": "claude-fable-5-2-dev", "profile": "fable", "roles": ["analysis", "text", "code"],
+    "description": "复杂构思、长文写作、方案设计、高难度代码分析",
+    "guidance": "先给出几种方案并比较取舍，再决定是否展开或动手。",
+    "input_per_million": null, "output_per_million": null
+  },
+  {
+    "id": "claude-opus-5-5-dev", "profile": "opus", "roles": ["analysis", "code"],
+    "description": "技术方案评审、复杂排错、跨模块改动与代码审查",
+    "guidance": "列出约束和现有线索，区分已知事实、假设与待验证项。",
+    "input_per_million": null, "output_per_million": null
+  },
+  {
+    "id": "claude-sonnet-5-5-dev", "profile": "sonnet", "roles": ["code", "text", "analysis"],
+    "description": "日常开发、代码审查、补测试、文档整理",
+    "guidance": "明确改动范围、验收条件和需要运行的测试。",
+    "input_per_million": null, "output_per_million": null
+  },
+  {
+    "id": "deepseek-v4-1-flash-261017", "profile": "deepseek", "roles": ["code", "text", "analysis"],
+    "description": "编程、代码解读、排错、补测试、中文问答与批量文本处理",
+    "guidance": "代码任务提供文件和复现步骤，批量任务提供输出字段和样例。",
+    "input_per_million": null, "output_per_million": null
+  },
+  {
+    "id": "gpt-image-2.6-flare", "profile": "flare", "roles": ["image"],
+    "description": "产品概念图、广告构图、社媒素材草稿",
+    "guidance": "明确主体、构图、背景和留白位置，先生成单张确认方向。",
+    "input_per_million": null, "output_per_million": null, "image_reserve_cny": null
+  },
+  {
+    "id": "gpt-image-2.6-sunburst", "profile": "sunburst", "roles": ["image"],
+    "description": "商品视觉、营销配图、同一创意的备选图",
+    "guidance": "和 Flare 对比时使用相同提示词和尺寸，按项目标准选稿。",
+    "input_per_million": null, "output_per_million": null, "image_reserve_cny": null
+  },
+  {
+    "id": "doubao-seedance-2-5-260628", "profile": "seedance", "roles": ["video"],
+    "description": "短视频、分镜样片、产品镜头预览",
+    "guidance": "说明主体、动作、运镜和时长，先做单镜头样片。",
+    "input_per_million": null, "output_per_million": null
+  }
+]

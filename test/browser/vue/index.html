@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLM 测试台 · 本地小模型实时推理监控</title>
+    <script>
+// 启动异常兜底面板：模块脚本在「求值期」抛错时页面只会静默半死，
+// 这里把错误直接摊在页面上，省得只能靠开 DevTools 才发现。
+// （来源：browser/index.html 1522-1578，原样搬运。
+//   唯一改动：show() 在找不到 #bootErr 时（Vite 模式下组件还没挂载、
+//   模块求值期出错时正是这种时刻）自建一个 fixed 定位的兜底条，
+//   否则这类最早期的错误会再次变成"静默半死"。）
+(function () {
+  const show = (msg) => {
+    let el = document.getElementById("bootErr");
+    if (!el) {
+      // 组件尚未挂载（模块求值期报错）：自建一个可见的兜底条
+      el = document.createElement("div");
+      el.id = "bootErr";
+      el.className = "status show err";
+      el.style.position = "fixed";
+      el.style.left = "0"; el.style.right = "0"; el.style.top = "0";
+      el.style.zIndex = "999";
+      el.style.whiteSpace = "pre-wrap";
+      document.body.appendChild(el);
+    }
+    el.hidden = false;
+    // ⚠️ 关键：`.status` 的默认 display 是 none，只有 `.status.show` 才是 block（见 CSS 216 / 221 行）。
+    // 光把 hidden 属性去掉**是看不见的** —— 模块里的 setStatus() 写的正是 `"status show " + cls`，
+    // 这里当初漏了 show，于是这个兜底面板一直"存在但不可见"。
+    // 用户那句"页面上没显示出错误"，根子就在这一行。
+    el.classList.add("show");
+    el.textContent = msg;
+  };
+  window.addEventListener("error", (e) => {
+    show("启动脚本异常：" + (e.message || e.error) + "\n" + (e.filename || "") + " :" + (e.lineno || 0));
+  }, true);
+  window.addEventListener("unhandledrejection", (e) => {
+    const r = e.reason;
+    show("未处理的异步异常：" + ((r && (r.stack || r.message)) || String(r)));
+  });
+
+  // ---------- Worker 异常兜底 ----------
+  // 推理其实跑在 Web Worker 里（onnxruntime-web 的 WebGPU EP 会自己 new Worker）。
+  // Worker 内部未捕获的异常**不会**冒泡到主线程的 error 事件：主线程那侧只看到一个
+  // 永不 resolve 的 promise —— 于是页面停在「推理中」，一条 token 都不出，也一个字都不报。
+  // 这是最难查的一种失败（用户原话："页面上没显示出错误"）。
+  // 所以在最早的时刻给 Worker 包一层，把 worker 的 error 变成页面上的事件。
+  const OrigWorker = window.Worker;
+  if (typeof OrigWorker === "function") {
+    const Patched = function (url, opts) {
+      const w = new OrigWorker(url, opts);
+      const tag = (opts && opts.name) || String(url).slice(0, 70);
+      w.addEventListener("error", (ev) => {
+        window.dispatchEvent(new CustomEvent("slm-worker-error", {
+          detail: {
+            tag,
+            message: (ev && ev.message) || (ev && ev.error && ev.error.message) || "Worker 内部未捕获异常",
+            file: (ev && ev.filename) || "",
+            line: (ev && ev.lineno) || 0,
+          },
+        }));
+      });
+      // messageerror：结构化克隆失败。worker 不会崩，但消息全被吞，表现同样是"没反应"
+      w.addEventListener("messageerror", () => {
+        window.dispatchEvent(new CustomEvent("slm-worker-error", {
+          detail: { tag, message: "Worker 消息反序列化失败（messageerror）" },
+        }));
+      });
+      return w;
+    };
+    Patched.prototype = OrigWorker.prototype;
+    window.Worker = Patched;
+  }
+})();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

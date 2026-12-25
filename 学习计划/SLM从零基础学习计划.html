@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLM 从零基础学习计划</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --ink:#16191d; --ink2:#545c6b; --ink3:#8a92a1;
+    --line:#e2e6ec; --ok:#17794a; --okbg:#e9f6ef; --warn:#a16207; --warnbg:#fdf4e3;
+    --bad:#b42318; --badbg:#fdedeb; --accent:#2f6df6; --accentbg:#eef3fe;
+    --purple:#6d4aff; --purplebg:#f0ecff;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 100px}
+  /* 顶部 */
+  header{background:linear-gradient(135deg,#1b2437 0%,#2c3e63 55%,#3a4f7a 100%);
+    color:#fff;margin:0 -24px 0;padding:52px 44px 44px;border-radius:0 0 20px 20px}
+  header .kicker{font-size:12.5px;letter-spacing:2.5px;opacity:.65;font-weight:600;margin-bottom:12px}
+  header h1{margin:0 0 14px;font-size:33px;letter-spacing:-.6px;line-height:1.25}
+  header p{margin:0;opacity:.82;font-size:15px;max-width:760px}
+  header .meta{margin-top:22px;display:flex;gap:26px;flex-wrap:wrap;font-size:13px;opacity:.72}
+  /* 导航 */
+  nav{position:sticky;top:0;z-index:20;background:rgba(245,246,248,.93);backdrop-filter:blur(10px);
+    margin:0 -24px;padding:12px 44px;border-bottom:1px solid var(--line);
+    display:flex;gap:6px;flex-wrap:wrap}
+  nav a{font-size:12.5px;color:var(--ink2);text-decoration:none;padding:5px 11px;border-radius:7px;
+    font-weight:500;transition:.15s}
+  nav a:hover{background:var(--accentbg);color:var(--accent)}
+  /* 通用 */
+  h2{font-size:22px;margin:52px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--ink);
+    letter-spacing:-.3px}
+  h3{font-size:17px;margin:30px 0 12px}
+  h4{font-size:15px;margin:20px 0 8px;color:var(--ink)}
+  p{margin:11px 0}
+  ul,ol{margin:10px 0;padding-left:24px}
+  li{margin:6px 0}
+  code{background:#eaedf2;padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:12.5px;
+    color:#b3261e}
+  pre{background:#1a1f2b;color:#e7eaf0;padding:16px 18px;border-radius:10px;overflow-x:auto;
+    font-family:var(--mono);font-size:12.5px;line-height:1.65;margin:14px 0}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  .hl{background:#fff3c4;padding:0 3px;border-radius:3px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;overflow:hidden;font-size:13.5px;margin:16px 0}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef1f5;font-weight:600;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td.num{text-align:right;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .p-ok{background:var(--okbg);color:var(--ok)}
+  .p-warn{background:var(--warnbg);color:var(--warn)}
+  .p-bad{background:var(--badbg);color:var(--bad)}
+  .p-info{background:var(--accentbg);color:var(--accent)}
+  .p-purple{background:var(--purplebg);color:var(--purple)}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0}
+  .box.warn{border-left:5px solid var(--warn)}
+  .box.ok{border-left:5px solid var(--ok)}
+  .box.bad{border-left:5px solid var(--bad)}
+  .box.info{border-left:5px solid var(--accent)}
+  .box .t{font-weight:700;margin-bottom:8px;font-size:15px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+  /* 阶段卡 */
+  .stage{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:22px 0;
+    overflow:hidden;box-shadow:0 1px 3px rgba(16,24,40,.04)}
+  .stage-hd{display:flex;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);
+    background:linear-gradient(90deg,#fafbfd,#fff)}
+  .stage-no{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:#1b2437;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;
+    font-family:var(--mono);letter-spacing:-.5px}
+  .stage-hd .ti{flex:1}
+  .stage-hd .ti h3{margin:0;font-size:17.5px}
+  .stage-hd .ti .sub{font-size:12.5px;color:var(--ink3);margin-top:3px}
+  .stage-hd .dur{flex:0 0 auto;font-size:12.5px;color:var(--ink2);font-weight:600;
+    background:#eef1f5;padding:5px 12px;border-radius:20px}
+  .stage-bd{padding:6px 22px 20px}
+  .row{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed #e8ebf0}
+  .row:last-child{border-bottom:none}
+  .row .lbl{flex:0 0 78px;font-size:12.5px;font-weight:700;color:var(--accent);padding-top:2px;
+    letter-spacing:.3px}
+  .row .lbl.do{color:var(--ok)}
+  .row .lbl.why{color:var(--purple)}
+  .row .lbl.pass{color:var(--warn)}
+  .row .lbl.pit{color:var(--bad)}
+  .row .ct{flex:1;font-size:14px}
+  .row .ct p{margin:0 0 6px}
+  .row .ct p:last-child{margin-bottom:0}
+  /* 清单 */
+  .chk{list-style:none;padding-left:0}
+  .chk li{position:relative;padding-left:30px;margin:9px 0}
+  .chk li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;
+    border:2px solid #c3cbd6;border-radius:4px}
+  .foot{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink3);font-size:12.5px}
+  .tagline{display:inline-block;background:#1b2437;color:#fff;font-size:11.5px;font-weight:600;
+    padding:3px 10px;border-radius:6px;letter-spacing:.4px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">SMALL LANGUAGE MODEL · LEARNING PATH v3</div>
+  <h1>SLM 从零基础学习计划</h1>
+  <p>面向「有前端功底、零 AI 基础、手里有 5 个本地模型、想真正搞懂小语言模型」的人。<br>
+     主线：<strong>Python + PyTorch</strong>，<strong>全部使用你已下载的 5 个模型</strong>，不再另外找模型、不再另下格式。<br>
+     围绕 <strong>SLM 本身</strong>展开，不跑偏到通用大模型 API。</p>
+  <div class="meta">
+    <span>📦 共 6 个阶段 + 3 个项目</span>
+    <span>⏱ 净动手约 22～30 小时</span>
+    <span>🖥 本机：RTX 4060 Ti 8GB / 64GB 内存</span>
+    <span>🐍 Python 3.13 + torch 2.6.0+cu124</span>
+    <span>📅 版本 2026-10-09 · v3</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#why">为什么重做</a>
+  <a href="#what">SLM 是什么</a>
+  <a href="#prep">动手前准备</a>
+  <a href="#stages">六个阶段</a>
+  <a href="#checklist">技能清单</a>
+  <a href="#pitfalls">避坑清单</a>
+  <a href="#start">今天就开始</a>
+</nav>
+
+<h2 id="why">一、为什么重做这份计划</h2>
+
+<p>上一版的问题不在于写得不认真，而在于<strong>它其实不是在讲 SLM</strong>。先把诊断摆出来，新计划的每一处设计都是针对这些问题的回应。</p>
+
+<table>
+  <thead><tr><th style="width:34px">#</th><th>旧计划的问题</th><th>新计划怎么改</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><strong>名不副实</strong>：叫「小语言模型学习路径」，但 S0–S3、S5、S6 全是调云端 API，跟"小模型"无关。真正跑本地模型的只有 S4 一天，SLM 只占 1/8。</td><td>全程围绕本地 SLM。云端 API 只在需要对照时才提一句。</td></tr>
+    <tr><td>2</td><td><strong>跳过最关键一步</strong>：没讲"模型到底是什么、为什么能出词"。你手里 5 个模型、有 8GB 显卡却完全没用到。</td><td>新增 <strong>阶段 2「亲手解剖一个模型」</strong>，直接把模型文件拆开看权重、跑分词、看 logits。这一步是全计划的地基。</td></tr>
+    <tr><td>3</td><td><strong>没有项目实战</strong>：只有 8 个"验收标准"，没有一份完整可交付的项目。</td><td>新增 <strong>3 个递进项目</strong>，从本地对话 CLI → 文档问答 → 模型对比工作台，每个都做到能给别人看。</td></tr>
+    <tr><td>4</td><td><strong>技术信息过期</strong>：写的技术栈早就过时；且断言"0.6B 会撞 800MB 内存墙失败"。</td><td>改用 <strong>Python + PyTorch（torch 2.6.0+cu124 / transformers 5.19.0）</strong>，并用本机实测重新标定加载时间、显存、速度（见阶段 3）。</td></tr>
+    <tr><td>5</td><td><strong>文档/脚本/模型三方脱节</strong>：文档讲一套格式，脚本指向 LiteLlama，实际模型是 Qwen3.5 + Phi-4。</td><td>全计划只用一个统一的技术栈，<strong>只用你已下载的 5 个模型</strong>，模型清单写死在文档里，不再出现三套东西。</td></tr>
+  </tbody>
+</table>
+
+<div class="box info">
+  <div class="t">一句话概括新计划的思路</div>
+  <p style="margin-bottom:0">旧计划教你"怎么调用模型"；新计划教你<strong>"小模型为什么小、小在哪、小到什么程度就不能用了"</strong>——这才是 SLM 这个主题的本体。技术主线用 <strong>Python</strong>（因为你手上那 5 个模型只有 Python 能直接跑），每一步都盯着 SLM 的真实约束。</p>
+</div>
+
+<div class="box purple">
+  <div class="t">💡 先回答一个根本问题：这份计划到底在学什么？</div>
+  <p>如果你曾觉得"学了半天不知道在学啥"，问题就出在这里。这门学问可以拆成三层，<strong>你真正要学的是第 2 层</strong>：</p>
+  <table style="margin:12px 0">
+    <thead><tr><th style="width:74px">层次</th><th>学什么</th><th style="width:88px">要不要学</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>第 1 层<br>用法</strong></td>
+        <td>怎么调 API、怎么用聊天界面、怎么装个 Ollama 跑起来</td>
+        <td><span class="pill p-bad">跳过</span><br><span style="font-size:12px;color:var(--ink3)">看文档就会，没技术含量</span></td>
+      </tr>
+      <tr>
+        <td><strong>第 2 层<br>工程约束</strong></td>
+        <td>
+          <strong>为什么模型是文件不是服务 · token 和上下文到底怎么工作 · 量化档位与内存墙的对应关系 · 小模型的能力边界在哪 · 怎么把难点搬出模型 · 怎么用数字衡量它靠不靠谱</strong>
+          <br><span style="font-size:12.5px;color:var(--ok);font-weight:600">← 本计划 90% 的内容都在这一层</span>
+        </td>
+        <td><span class="pill p-ok">核心</span><br><span style="font-size:12px;color:var(--ink3)">这才是你的竞争力</span></td>
+      </tr>
+      <tr>
+        <td><strong>第 3 层<br>训练原理</strong></td>
+        <td>Transformer 内部怎么算、反向传播、怎么从零训一个模型</td>
+        <td><span class="pill p-warn">暂缓</span><br><span style="font-size:12px;color:var(--ink3)">需要数学和 GPU，第一年用不上</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="margin-bottom:0"><strong>打个比方</strong>：第 1 层是"学会开车"，第 2 层是"懂车——知道为什么上坡要降挡、油表见底前该干嘛、什么路况这车过不去"，第 3 层是"会造发动机"。<br>
+  大多数 AI 教程在第 1 层打转，学术路线直奔第 3 层，<strong>而真正能干活、能拿出手的能力，全在第 2 层</strong>。你之前觉得"不对劲"，很可能就是因为文档在讲第 1 层的事，却挂着 SLM 的名头。</p>
+</div>
+
+<h2 id="what">二、先搞清楚：SLM 到底是什么</h2>
+
+<p>这个概念不落实，后面每一步都会含糊。先说结论，再说边界。</p>
+
+<h3>2.1 定义：靠"能在哪儿跑"来定义，不是靠参数量</h3>
+
+<p>行业里对 SLM 没有统一的分界线，常见的说法是"十亿到一百亿参数以下"，但这个数字意义有限。更实用的定义是<strong>按运行环境划</strong>：</p>
+
+<div class="grid3">
+  <div class="box">
+    <div class="t" style="color:var(--accent)">小语言模型 SLM</div>
+    <p style="font-size:13.5px;margin:0">几亿 ～ 一百五十亿参数。能在<strong>消费级硬件</strong>上跑：一台笔记本、一块家用显卡、一部手机、一个边缘盒子。你手里这些 Qwen3.5-0.8B（0.87B）、Phi-4-mini（3.84B）正属此列。</p>
+  </div>
+  <div class="box">
+    <div class="t" style="color:var(--ink2)">大语言模型 LLM</div>
+    <p style="font-size:13.5px;margin:0">数百亿 ～ 上万亿参数。必须跑在<strong>数据中心</strong>：多卡 GPU、高带宽网络。个人拿不到，只能用 API。</p>
+  </div>
+  <div class="box">
+    <div class="t" style="color:var(--purple)">真实的分水岭</div>
+    <p style="font-size:13.5px;margin:0">不是参数量，而是<strong>"数据能不能离开你的机器"</strong>。SLM 的存在意义就是：<span class="hl">你不必把数据交出去，也能让模型干活</span>。</p>
+  </div>
+</div>
+
+<h3>2.2 技术上是同一套东西</h3>
+<p>SLM 和 LLM 底层都是 Transformer 及其变体，没有本质区别。差异来自四个工程约束：模型规模、训练数据量、部署目标、成本上限。所以——<strong>你学会跑通一个小模型，就理解了大模型的全部工程原理</strong>，只是数字变大了而已。这是本计划成立的根基。</p>
+
+<h3>2.3 能力边界：SLM 真能做什么、真做不了什么</h3>
+<p>这一节比任何技术细节都重要。搞错了边界，你会一直以为"是我不太会用"，其实是"这件事它天生做不到"。</p>
+
+<table>
+  <thead><tr><th>能做，而且做得不错</th><th>做不好，别硬来</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>
+        <ul style="margin:0">
+          <li><strong>文本改写</strong>：润色、换语气、精简、扩写</li>
+          <li><strong>格式转换</strong>：自由文本 → JSON / 表格 / 固定模板</li>
+          <li><strong>分类与抽取</strong>：打标签、抽字段、情感判定</li>
+          <li><strong>结构化阅读</strong>：从一堆文字里挑出该填哪一格</li>
+          <li><strong>短对话改写</strong>：把预设内容说得自然一点</li>
+        </ul>
+      </td>
+      <td>
+        <ul style="margin:0">
+          <li><strong>当知识库用</strong>：参数量装不下百科全书，越冷门越容易编（幻觉）</li>
+          <li><strong>多步推理</strong>：第 7 步丢掉线索就全盘崩，再好的提示词也救不回</li>
+          <li><strong>精确算术</strong>：它是"猜下一个词"，不是算数器</li>
+          <li><strong>长上下文</strong>：模型卡写 128K，实际有效可能只到 40% 就明显退化</li>
+          <li><strong>跨领域泛化</strong>：专精医疗的小模型，写代码会很糟</li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="box ok">
+  <div class="t">记住这句话，它会贯穿整个计划</div>
+  <p style="margin-bottom:0"><strong>SLM 干得好的活，都是"难点已经被搬到模型外面"的活。</strong><br>
+  知识放进检索库（难点在检索）、格式靠约束解码（难点在约束）、算术交给代码（难点在计算）——模型只负责它真正擅长的那部分：<span class="hl">读懂眼前这段话，然后决定该填哪一格</span>。</p>
+</div>
+
+<h3>2.4 "小"的代价具体是什么</h3>
+<ul>
+  <li><strong>知识少</strong>：参数量就是"记忆容量"。0.8B 的模型，参数里 29% 还花在了词表嵌入上，真正能存知识的空间比你想的少得多。</li>
+  <li><strong>更脆弱</strong>：提示词格式错一处，大模型能圆回来，小模型直接散架。它对格式的挑剔程度远超你的直觉。</li>
+  <li><strong>量化更疼</strong>：同样压到 4-bit，大模型掉一点分，小模型可能直接输出乱码。参数量越小，量化损失越致命。</li>
+  <li><strong>上下文更浅</strong>：不是窗口长度的问题，是"能同时抓住几件事"的能力更弱。</li>
+</ul>
+
+<h2 id="prep">三、动手前：把环境准备好</h2>
+
+<h3>3.1 你已有的资源</h3>
+<table>
+  <thead><tr><th>资源</th><th>状态</th><th>在计划里的用途</th></tr></thead>
+  <tbody>
+    <tr><td>Node.js</td><td><span class="pill p-ok">v22.22.2 已装</span></td><td>仅备用，不再作为主线</td></tr>
+    <tr><td>Python</td><td><span class="pill p-ok">3.13 已装</span></td><td><strong>本计划主语言</strong></td></tr>
+    <tr><td>PyTorch</td><td><span class="pill p-ok">2.6.0+cu124</span></td><td>CUDA 版，<code>cuda.is_available() = True</code></td></tr>
+    <tr><td>transformers</td><td><span class="pill p-ok">5.19.0 已装</span></td><td>加载本地模型、分词、生成</td></tr>
+    <tr><td>RTX 4060 Ti</td><td><span class="pill p-ok">8188 MiB 可用</span></td><td>推理加速；<strong>8GB 是硬上限</strong>，见下方换算</td></tr>
+    <tr><td>E:\SLM\model 下 5 个模型</td><td><span class="pill p-ok">PyTorch 原生</span></td><td><strong>全程直接用，无需转换格式</strong></td></tr>
+    <tr><td>前端功底</td><td><span class="pill p-purple">最大资产</span></td><td>调试、可视化、做界面时直接复用</td></tr>
+  </tbody>
+</table>
+
+<div class="box warn">
+  <div class="t">⚠️ 先把 8GB 显存这笔账算清楚</div>
+  <p>bf16 精度下<strong>每 10 亿参数约吃 2GB 显存</strong>。对照你的卡（实测可用 8188 MiB）：</p>
+  <table style="margin:12px 0">
+    <thead><tr><th>模型</th><th class="num">bf16 需求</th><th>8GB 显卡</th><th>怎么办</th></tr></thead>
+    <tbody>
+      <tr><td>Qwen3.5-0.8B</td><td class="num">1.75 GB</td><td><span class="pill p-ok">轻松</span></td><td>实测只占 1.59 GB，随便跑</td></tr>
+      <tr><td>Qwen3.5-2B</td><td class="num">4.55 GB</td><td><span class="pill p-ok">可以</span></td><td>够用，给 KV 缓存留了余量</td></tr>
+      <tr><td>Phi-4-mini-3.8B</td><td class="num">7.67 GB</td><td><span class="pill p-warn">临界</span></td><td>容易爆，建议压到 8-bit（约 3.9GB）</td></tr>
+      <tr><td>Qwen3.5-4B</td><td class="num">9.32 GB</td><td><span class="pill p-bad">超了</span></td><td>必须量化（8-bit 约 4.7GB / 4-bit 约 2.3GB）</td></tr>
+    </tbody>
+  </table>
+  <p>好消息是：<strong>全部 5 个模型都能在你这块卡上跑起来</strong>，只是小模型"随便跑"、大模型"得量化"。这正好让你能<strong>亲手做一遍"参数量 → 显存 → 量化档位"的完整推演</strong>，而不是纸上谈兵。</p>
+</div>
+
+<h3>3.2 模型清单：只用你手上的 5 个</h3>
+
+<p>这里必须说清楚，因为旧文档最大的毛病就是"文档讲一套、脚本指一套、模型是第三套"。<strong>下面这张表就是全部，不再有别的东西，也不再需要下载任何模型。</strong></p>
+
+<div class="box">
+  <div class="t">📁 目录结构（2026 已按格式重排）</div>
+  <p>模型现在按 <strong>厂商 / 格式 / 模型</strong> 三级分类存放，同一套权重可能有 safetensors、GGUF、ONNX 三种格式的副本：</p>
+<pre>E:\SLM\model\
+├── Qwen\
+│   ├── SAFETENSORS\        ← Python 主线用这里的
+│   │   ├── Qwen3.5-0.8B\
+│   │   ├── Qwen3.5-2B\
+│   │   └── Qwen3.5-4B\
+│   ├── GGUF\               ← 给 llama.cpp / Ollama 用的
+│   └── ONNX\               ← 给浏览器 onnxruntime-web 用的
+├── phi\SAFETENSORS\Phi-4-mini-instruct-3.8B\
+└── Liquid\SAFETENSORS\LFM2.5-2.6B\</pre>
+  <p style="margin-bottom:0"><strong>Python 主线只认 SAFETENSORS 这一层</strong>，脚本通过 <code>slm_models.py</code> 自动发现，目录再挪也不需要改代码。</p>
+</div>
+
+<table>
+  <thead><tr><th>模型</th><th class="num">参数</th><th class="num">体积</th><th>在计划里的角色</th><th>状态</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><code>Qwen3.5-0.8B</code><br><span style="font-size:12px;color:var(--ink3)">Qwen\SAFETENSORS\</span></td>
+      <td class="num">0.853B</td>
+      <td class="num">1.63 GB</td>
+      <td><strong>主力陪练</strong>。S1/S2 解剖对象，S3 起所有实验和项目都先用它。实测加载 2.82s、占 1.59GB、10.2 tok/s。</td>
+      <td><span class="pill p-ok">已有</span></td>
+    </tr>
+    <tr>
+      <td><code>Qwen3.5-2B</code><br><span style="font-size:12px;color:var(--ink3)">Qwen\SAFETENSORS\</span></td>
+      <td class="num">2.274B</td>
+      <td class="num">4.55 GB</td>
+      <td><strong>进阶对比</strong>。同样的任务交给它，看"参数量翻 2.7 倍，能力到底涨了多少"——这是理解"大力出奇迹"边界的最好实验。</td>
+      <td><span class="pill p-ok">已有</span></td>
+    </tr>
+    <tr>
+      <td><code>Qwen3.5-4B</code><br><span style="font-size:12px;color:var(--ink3)">Qwen\SAFETENSORS\</span></td>
+      <td class="num">4.660B</td>
+      <td class="num">9.32 GB</td>
+      <td><strong>量化实验对象</strong>。bf16 装不下，必须 4-bit——亲手跑一遍"量化到底掉多少分"（实测掉到 50%，反而是全场最低）。</td>
+      <td><span class="pill p-ok">已有</span></td>
+    </tr>
+    <tr>
+      <td><code>Phi-4-mini-instruct-3.8B</code><br><span style="font-size:12px;color:var(--ink3)">phi\SAFETENSORS\</span></td>
+      <td class="num">3.836B</td>
+      <td class="num">7.67 GB</td>
+      <td><strong>跨架构对照组</strong>。标准 Transformer 结构（注意力 + MLP + LayerNorm），比 Qwen3.5 干净得多，且 MLP 占 63%。用它理解"同样尺寸、不同配方"的差异。</td>
+      <td><span class="pill p-ok">已有</span></td>
+    </tr>
+    <tr>
+      <td><code>LFM2.5-2.6B</code><br><span style="font-size:12px;color:var(--ink3)">Liquid\SAFETENSORS\</span></td>
+      <td class="num">2.697B</td>
+      <td class="num">5.02 GB</td>
+      <td><strong>第三方架构对照组</strong>。Liquid AI 出品，词表最小（124893），中文切分最碎（<code>你好，世界</code> 要 4 个 token）。用来验证"词表大小如何影响中文表现"。</td>
+      <td><span class="pill p-ok">已有</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="box ok">
+  <div class="t">✅ 为什么要"固定用这 5 个"，这是个正确的决定</div>
+  <p>换模型会让你一直在学"怎么找模型、怎么转格式"，而不是学 SLM 本身。<br>
+  <strong>固定一组模型、反复用、用到烦</strong>——你才能把它们的能力边界摸清楚，才能在下一步做对比实验。<br>
+  这 5 个模型覆盖面其实非常好：<span class="hl">有小的、有中的、有装不下的、有三个不同厂商跨架构的</span>，该有的实验变量全齐了。而且它们都是 <strong>PyTorch safetensors 原生格式，Python 直接加载，零转换成本</strong>。</p>
+</div>
+
+<h3>3.3 一条命令装好工作环境</h3>
+<pre><code># 1) 建虚拟环境（用托管 Python）
+C:\Users\admin\.workbuddy\binaries\python\versions\3.13.12\python.exe -m venv E:\SLM\test\python\.venv
+
+# 2) 装 torch（CUDA 版，必须走官方源指定 cu124）
+E:\SLM\test\python\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cu124
+
+# 3) 装其余依赖（国内用阿里云镜像）
+E:\SLM\test\python\.venv\Scripts\python.exe -m pip install -i https://mirrors.aliyun.com/pypi/simple/ transformers accelerate jinja2 bitsandbytes</code></pre>
+
+<div class="box warn">
+  <div class="t">⚠️ 四个必踩的坑，先记住</div>
+  <ul style="margin-bottom:0">
+    <li><strong>torch 的 CUDA 版必须用 <code>--index-url</code> 指定官方源</strong>。直接 <code>pip install torch</code> 装到的是 CPU 版，跑起来慢十倍，而且 <code>cuda.is_available()</code> 是 <code>False</code>。</li>
+    <li><strong><code>device_map="cuda"</code> 需要 <code>accelerate</code></strong>，否则报 <code>requires accelerate</code>。这个包不在默认依赖里，要单独装。</li>
+    <li><strong><code>apply_chat_template</code> 需要 <code>jinja2</code></strong>，否则 <code>ImportError</code>。小依赖，但缺了直接卡住。</li>
+    <li><strong>必须用 venv 里的 python</strong>：<code>E:\SLM\test\python\.venv\Scripts\python.exe</code>。用系统 python 跑，会报"没装 transformers"——因为装到 venv 里去了。</li>
+  </ul>
+</div>
+
+<div class="box info">
+  <div class="t">💡 为什么改用 Python，而不是浏览器 JS</div>
+  <p style="margin-bottom:0">你手上这 5 个模型是 <strong>PyTorch safetensors 格式</strong>，浏览器（transformers.js）跑不了——它要 ONNX 格式，得另外下载转换版。<br>
+  但 <strong>Python + PyTorch 原生就能跑它们</strong>，因为它们本来就是这么用的。<br>
+  所以：<span class="hl">想用好你手里的模型，Python 是唯一不绕路的选择</span>。而且"模型怎么在自己的机器上跑起来"这件事，Python 生态才是真正的行业标准——学到的知识能直接迁移到任何真实项目。</p>
+</div>
+
+<h2 id="stages">四、六个阶段</h2>
+<p>按"能做出什么"排序，不按学时长短。时间是净动手估时，不含查阅和消化。</p>
+
+<div class="stage">
+  <div class="stage-hd">
+    <div class="stage-no">S1</div>
+    <div class="ti">
+      <h3>破除迷思：模型是文件，不是服务</h3>
+      <div class="sub">建立全计划最重要的一个认知</div>
+    </div>
+    <div class="dur">约 2 小时</div>
+  </div>
+  <div class="stage-bd">
+    <div class="row"><div class="lbl do">动手做</div><div class="ct">
+      <p>写一个 20 行的 Python 脚本，<strong>不加载模型</strong>，只读文件头，把 <code>model.safetensors</code> 的目录解析出来。safetensors 的格式极简：<span class="hl">前 8 字节 = 头部长度（小端 uint64），紧接着就是一段 JSON</span>。</p>
+      <pre><code>import json, struct
+
+path = r"E:\SLM\model\Qwen\SAFETENSORS\Qwen3.5-0.8B\model.safetensors"
+with open(path, "rb") as f:
+    n = struct.unpack("&lt;Q", f.read(8))[0]      # 头部长度
+    head = json.loads(f.read(n))               # 张量表
+
+head.pop("__metadata__", None)
+print("张量数量:", len(head))
+for k in list(head)[:8]:
+    v = head[k]
+    print(f"{k:52s} {v['dtype']:6s} {v['shape']}")
+
+total = sum(
+    __import__("math").prod(v["shape"])
+    for k, v in head.items() if k != "__metadata__"
+)
+print("参数量: %.3f B" % (total / 1e9))</code></pre>
+      <p>再打开 <code>config.json</code>，对照数一数 <code>num_hidden_layers</code>、<code>hidden_size</code>、<code>vocab_size</code>。<strong>你会发现脚本算出的总数和 config 里的结构能对上</strong>——这就是"模型是一堆矩阵 + 一张目录"的实证。</p>
+    </div></div>
+    <div class="row"><div class="lbl why">要理解</div><div class="ct">
+      <p>模型就是一堆浮点数排成的矩阵，加上一张说明它们怎么排的目录。<strong>没有"安装"这回事，只有"加载"</strong>。所谓"安装模型"，装的其实是运行时（推理引擎）。</p>
+      <p>顺带把三个量的关系钉死：<span class="hl">内存 ≈ 参数量 × 每参数字节数 × 1.15</span>。fp16/bf16 约 2 字节/参数，q8 约 1，q4 约 0.5。</p>
+      <p><strong>用实测数字验证</strong>：Qwen3.5-0.8B 实测 0.853B 参数、bf16（2 字节）、实际占显存 1.589 GB。<br>
+      算一下：0.853 × 2 = 1.706 GB，实测 1.589 GB —— <span class="hl">比理论值还小一点，因为有些参数不是 bf16</span>。这说明公式是"上界估算"，不是精确值。亲手对一次，比背十遍公式有用。</p>
+    </div></div>
+    <div class="row"><div class="lbl pass">验收</div><div class="ct">
+      <p>能口算回答：<strong>Qwen3.5-2B 用 bf16 跑，权重占多少内存？压到 q4 呢？为什么不是正好 2GB 和 0.5GB？</strong></p>
+    </div></div>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="stage-hd">
+    <div class="stage-no">S2</div>
+    <div class="ti">
+      <h3>亲手解剖一个模型：看 token、看权重、看输出概率</h3>
+      <div class="sub">新增阶段 · 全计划的地基，别跳过</div>
+    </div>
+    <div class="dur">约 4 小时</div>
+  </div>
+  <div class="stage-bd">
+    <div class="row"><div class="lbl do">动手做</div><div class="ct">
+      <p>用手上已有的模型做三件事，<strong>全部是 Python，直接指向 E 盘模型，不下载任何东西</strong>：</p>
+      <p><strong>① 分词实验</strong> —— 对比两个模型的切词差异：</p>
+      <pre><code>from transformers import AutoTokenizer
+
+M0 = r"E:\SLM\model\Qwen\SAFETENSORS\Qwen3.5-0.8B"
+MP = r"E:\SLM\model\phi\SAFETENSORS\Phi-4-mini-instruct-3.8B"
+
+for name, path in [("Qwen3.5-0.8B", M0), ("Phi-4-mini", MP)]:
+    tok = AutoTokenizer.from_pretrained(path)
+    print(f"\n=== {name} | vocab {tok.vocab_size} ===")
+    for s in ["unbelievable", "人工智能", "你好，世界"]:
+        ids = tok.encode(s)
+        pieces = [tok.decode([i]) for i in ids]
+        print(f"  {s:12s} -&gt; {len(ids)} token {pieces}")
+
+print("\n有 chat 模板:", AutoTokenizer.from_pretrained(M0).chat_template is not None)</code></pre>
+      <p><strong>② 加载模型并生成</strong> —— 第一次真正让模型"说话"：</p>
+      <pre><code>import torch
+from transformers import AutoTokenizer, AutoModelForImageTextToText
+
+M = r"E:\SLM\model\Qwen\SAFETENSORS\Qwen3.5-0.8B"
+tok = AutoTokenizer.from_pretrained(M)
+model = AutoModelForImageTextToText.from_pretrained(
+    M, dtype=torch.bfloat16, device_map="cuda"
+)
+
+msgs = [{"role": "user", "content": "用一句话解释什么是token。"}]
+ids = tok.apply_chat_template(msgs, add_generation_prompt=True,
+                              return_tensors="pt").to("cuda")
+
+with torch.no_grad():
+    out = model.generate(ids, max_new_tokens=80, do_sample=False)
+
+print(tok.decode(out[0][ids.shape[-1]:], skip_special_tokens=True))
+print("显存: %.3f GB" % (torch.cuda.max_memory_allocated() / 1024**3))</code></pre>
+      <p><strong>③ 统计参数去向</strong> —— 用加载好的模型直接数：</p>
+      <pre><code>total = sum(p.numel() for p in model.parameters())
+print("总参数: %.4f B" % (total / 1e9))
+
+# 按模块前缀分组
+buckets = {}
+for n, p in model.named_parameters():
+    key = n.split(".")[0]
+    buckets[key] = buckets.get(key, 0) + p.numel()
+for k, v in sorted(buckets.items(), key=lambda x: -x[1]):
+    print(f"  {k:20s} {v/1e6:8.1f} M  ({v/total*100:5.1f}%)")</code></pre>
+      <p>然后逐个实验：</p>
+      <ul>
+        <li>对比中英文各一个词被切成几个 token，<strong>亲手看到"模型不认识字，只认识 token"</strong></li>
+        <li>把 <code>"unbelievable"</code> 切出来，看 Qwen 切成 <code>un</code>/<code>belie</code>/<code>vable</code>，Phi 切成 <code>un</code>/<code>bel</code>/<code>ievable</code>——<strong>同一个词、两套切法</strong></li>
+        <li>把 <code>device_map</code> 改成 <code>"cpu"</code> 再跑一次，<strong>对比速度差多少倍</strong></li>
+      </ul>
+    </div></div>
+    <div class="row"><div class="lbl why">要理解</div><div class="ct">
+      <p><strong>先看分词实测数据</strong>（2026-10-09 本机真实运行）：</p>
+      <table style="margin:10px 0">
+        <thead><tr><th>词</th><th>Qwen3.5-0.8B</th><th>Phi-4-mini</th></tr></thead>
+        <tbody>
+          <tr><td><code>unbelievable</code></td><td><span class="pill p-ok">3 token</span> <code>['un','belie','vable']</code></td><td><span class="pill p-warn">3 token</span> <code>['un','bel','ievable']</code></td></tr>
+          <tr><td><code>人工智能</code></td><td><span class="pill p-ok">1 token</span></td><td><span class="pill p-warn">2 token</span></td></tr>
+          <tr><td>词表大小</td><td class="num">248,044</td><td class="num">200,019</td></tr>
+        </tbody>
+      </table>
+      <p><span class="hl">同一个词，两个模型切法不同、token 数不同</span>——这直接决定了：同样的中文文本，Qwen 更省 token；同样的上下文窗口，Qwen 能装更多中文。这就是"词表设计"带来的实际差异，不是玄学。</p>
+      <p>答案就在下面这张表里——<strong>这是你手里 5 个模型的真实参数去向，从权重文件里逐个张量数出来的，不是抄的</strong>：</p>
+      <table style="margin-top:12px">
+        <thead>
+          <tr><th>模型</th><th class="num">总参数</th><th class="num">词嵌入</th><th class="num">注意力</th><th class="num">MLP</th><th class="num">视觉塔</th><th class="num">MTP头</th><th class="num">嵌入占比</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Qwen3.5-0.8B</td><td class="num">0.873B</td><td class="num">254M</td><td class="num">234M</td><td class="num">264M</td><td class="num">101M</td><td class="num">20M</td><td class="num">29.1%</td></tr>
+          <tr><td>Qwen3.5-2B</td><td class="num">2.274B</td><td class="num">509M</td><td class="num">467M</td><td class="num">906M</td><td class="num">331M</td><td class="num">61M</td><td class="num">22.4%</td></tr>
+          <tr><td>Qwen3.5-4B</td><td class="num">4.660B</td><td class="num">636M</td><td class="num">1305M</td><td class="num">2265M</td><td class="num">334M</td><td class="num">121M</td><td class="num">13.6%</td></tr>
+          <tr><td>Phi-4-mini-3.8B</td><td class="num">3.836B</td><td class="num">615M</td><td class="num">806M</td><td class="num">2416M</td><td class="num">—</td><td class="num">—</td><td class="num">16.0%</td></tr>
+          <tr><td>LFM2.5-2.6B</td><td class="num">2.697B</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">101M 词表<br><span style="font-size:11px">(124893×1024×8bit)</span></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px">看出规律了吗？<strong>词表大小是固定的（Qwen3.5 都是 24.8 万），所以模型越小，"认字"占的比例越高</strong>：0.8B 有 29% 的参数花在词嵌入上，而 4B 只有 13.6%。<span class="hl">留给"思考"的参数被压缩了，这就是小模型"记性差但话还算顺"的根本原因</span>。</p>
+      <p><strong>再看一个反直觉的数字</strong>：Phi-4-mini 的 MLP 占了 63%，而 Qwen3.5-4B 只有 48%。这不是巧合——<strong>前馈层（MLP）通常被认为主要承载"知识"</strong>，Phi 系列靠加大 MLP 比例来补偿参数量不足。而这恰好解释了为什么 Phi-4-mini 在事实性任务上比同尺寸模型更稳。</p>
+      <p><strong>第三个对照组：LFM2.5-2.6B</strong>。它来自 Liquid AI，结构和上面几家的完全不同（<span class="hl">混合卷积 + 门控线性注意力，不是标准 Transformer</span>）。它的词表只有 124893，是 5 个模型里最小的——中文切得最碎（<code>你好，世界</code> 要 4 个 token）。<span class="hl">把它放进对比，是为了让你看到"架构和词表设计"带来的差异，而不只是"参数量"这一个维度</span>。</p>
+      <p><strong>注意上面脚本 ③ 的第一行输出</strong>：加载好的模型数出来是 <strong>0.853B</strong>，而权重文件里数出来是 <strong>0.873B</strong>。差了 0.02B——那正是 <strong>MTP 头</strong>：它存在于权重文件里，但推理时不被加载。<span class="hl">这个差异本身就是个知识点：文件里有的，不等于运行时用的。</span></p>
+    </div></div>
+    <div class="row"><div class="lbl pit">避坑</div><div class="ct">
+      <p><strong>① 模型类必须选对</strong>。Qwen3.5 是<strong>多模态架构</strong>（<code>Qwen3_5ForConditionalGeneration</code>），用 <code>AutoModelForCausalLM</code> 加载会失败。要用 <code>AutoModelForImageTextToText</code>。<br>
+      <span class="hl">判断方法：读 <code>config.json</code> 的 <code>architectures</code> 字段</span>，它直接告诉你该用哪个类。</p>
+      <p><strong>② <code>apply_chat_template</code> 的返回值不一定是张量</strong>。加 <code>return_tensors="pt"</code> 有时返回的是一个"类字典对象"，取 <code>.shape</code> 会报 <code>AttributeError</code>。安全写法是先判断：<code>ids = ids["input_ids"] if hasattr(ids,"keys") else ids</code>。</p>
+      <p><strong>③ Qwen3.5 里还有视觉塔和 MTP 头</strong>——这两部分在纯文本推理时其实用不上，属于白占地方。看到权重里有 <code>mtp.layers.*</code> 不用慌，那是训练时用的。</p>
+    </div></div>
+    <div class="row"><div class="lbl pass">验收</div><div class="ct">
+      <p>画一张图：0.8B 模型 8.7 亿参数的完整去向（文本主干 / 词嵌入 / 视觉塔 / MTP），并解释哪部分对文本对话是真有用的。<br>
+      <strong>加分项</strong>：能解释为什么"脚本数出 0.853B、文件里 0.873B"。</p>
+    </div></div>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="stage-hd">
+    <div class="stage-no">S3</div>
+    <div class="ti">
+      <h3>让模型在 GPU 上真正跑起来</h3>
+      <div class="sub">从"能加载"到"能对话" · 含本机实测数据</div>
+    </div>
+    <div class="dur">约 5 小时</div>
+  </div>
+  <div class="stage-bd">
+    <div class="row"><div class="lbl do">动手做</div><div class="ct">
+      <p>在 S2 的基础上，做一个<strong>能多轮对话的 CLI 程序</strong>，并且加上流式输出（字一个一个蹦出来）：</p>
+      <pre><code>import torch
+from threading import Thread
+from transformers import (AutoTokenizer, AutoModelForImageTextToText,
+                          TextIteratorStreamer)
+
+M = r"E:\SLM\model\Qwen\SAFETENSORS\Qwen3.5-0.8B"
+tok = AutoTokenizer.from_pretrained(M)
+model = AutoModelForImageTextToText.from_pretrained(
+    M, dtype=torch.bfloat16, device_map="cuda"
+).eval()
+
+history = []
+print("输入 exit 退出\n")
+while True:
+    q = input("你 &gt; ").strip()
+    if q in ("exit", "quit"):
+        break
+    history.append({"role": "user", "content": q})
+
+    ids = tok.apply_chat_template(history, add_generation_prompt=True,
+                                  return_tensors="pt").to("cuda")
+    streamer = TextIteratorStreamer(tok, skip_prompt=True,
+                                    skip_special_tokens=True)
+    kw = dict(input_ids=ids, max_new_tokens=512, do_sample=True,
+              temperature=0.7, streamer=streamer)
+
+    Thread(target=model.generate, kwargs=kw).start()
+    print("AI &gt; ", end="", flush=True)
+    buf = ""
+    for chunk in streamer:
+        print(chunk, end="", flush=True)
+        buf += chunk
+    print()
+    history.append({"role": "assistant", "content": buf})</code></pre>
+      <p>然后逐项加码：</p>
+      <ul>
+        <li>把 <code>do_sample</code> 改成 <code>False</code>（贪婪解码），同一个问题问 3 遍，<strong>看输出是不是完全一样</strong></li>
+        <li>加一行显存监控：<code>torch.cuda.max_memory_allocated()/1024**3</code></li>
+        <li>换成 <code>Qwen3.5-2B</code> 再跑，<strong>把加载时间、显存、速度记下来对比</strong></li>
+      </ul>
+    </div></div>
+    <div class="row"><div class="lbl why">实测数据</div><div class="ct">
+      <p>以下数字来自本机真实运行（2026-10-09，Qwen3.5-0.8B + RTX 4060 Ti）：</p>
+      <table style="margin-top:10px">
+        <thead><tr><th>项目</th><th class="num">实测值</th></tr></thead>
+        <tbody>
+          <tr><td>架构类名（config.json）</td><td class="num">Qwen3_5ForConditionalGeneration</td></tr>
+          <tr><td>tokenizer 加载</td><td class="num">0.36 秒</td></tr>
+          <tr><td>模型加载（bf16 → CUDA）</td><td class="num"><strong>1.44 秒</strong></td></tr>
+          <tr><td>加载后参数总量</td><td class="num">0.8530 B</td></tr>
+          <tr><td>权重显存占用</td><td class="num">1.589 GB</td></tr>
+          <tr><td>峰值显存</td><td class="num">1.625 GB</td></tr>
+          <tr><td>首参数 dtype</td><td class="num">torch.bfloat16</td></tr>
+          <tr><td>生成速度（首轮）</td><td class="num"><strong>24.29 tok/s</strong></td></tr>
+          <tr><td>生成速度（二次运行）</td><td class="num">11.85 tok/s</td></tr>
+          <tr><td>18 token 输入 → 48 token 输出</td><td class="num">1.98 秒</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px"><strong>1.44 秒加载完一个 1.6GB 的模型</strong>——这是本地部署最爽的一点：模型就在硬盘上，没有任何网络等待。对比一下浏览器方案：同样量级的模型冷启动要 43.8 秒（还是走了镜像的情况下）。<span class="hl">这个差距就是"用 Python 而不是浏览器"的最直接回报</span>：迭代快 30 倍，你一个下午能跑的实验数量完全不是一个量级。</p>
+      <p>另外注意：<strong>8GB 显存跑 0.8B 模型只用了 1.6GB，几乎没压力</strong>。这意味着你有大量余量去做更有意思的事——比如同时加载两个模型做对比，或者把上下文开到很大。</p>
+    </div></div>
+    <div class="row"><div class="lbl pit">重要发现</div><div class="ct">
+      <p><strong>① Qwen3 系列自带"思考模式"</strong>。实测输出会混着模型的"内心戏"：</p>
+      <pre style="margin:8px 0"><code>&lt;think&gt;
+好的，用户让我用一句话说明什么是token。首先，我需要确认用户的需求是什么…
+&lt;/think&gt;
+（然后才是正式回答）</code></pre>
+      <p><span class="hl">对话模板会自动插入 <code>&lt;think&gt;</code> 推理块</span>。这不是 bug，是新版小模型的普遍现象（Qwen3 及以后）。界面上要解析掉这段，否则很乱——这个坑旧文档完全没提，因为它写的时候还没有这种模型。</p>
+      <p><strong>② 线性注意力没有走优化内核（本机实测发现）</strong>。跑的时候会看到这样的警告：</p>
+      <pre style="margin:8px 0"><code>`causal_conv1d_fn` is falling back to its reference PyTorch
+implementation because `causal_conv1d` is not installed.
+This is correct but much slower.</code></pre>
+      <p>Qwen3.5 用了<strong>混合线性注意力</strong>（每 4 层里 3 层是线性注意力），而线性注意力有专门的高效 CUDA 内核。没装的话会回退到普通 PyTorch 实现——<strong>正确但慢很多</strong>。这就是一个现成的优化点：装上 <code>causal_conv1d</code> 和 <code>flash-linear-attention</code>，速度还能再提。<br>
+      <span class="hl">这是"读日志找优化空间"的活教材</span>，比任何教程都真实。</p>
+    </div></div>
+    <div class="row"><div class="lbl why">要理解</div><div class="ct">
+      <ul>
+        <li><strong>为什么 bf16 而不是 fp16</strong>：两者都是 2 字节，但 bf16 的指数位更多、表示范围更大，不容易溢出。现代模型（尤其是训练时）默认用 bf16。</li>
+        <li><strong>为什么用流式</strong>：模型是一个 token 一个 token 生成的，天生就是流。等它全部生成完再显示，用户会觉得"卡死了"；流式输出让等待可感知。这也是所有 AI 产品的标配。</li>
+        <li><strong><code>device_map="cuda"</code> 到底做了什么</strong>：它把权重一批批搬到显存，并记录每层在哪。8GB 装不下时，它还能自动把一部分留在内存里（"offload"）——<span class="hl">代价是每次用到都要来回搬，慢到无法忍受</span>。所以宁可量化，也别让它 offload。</li>
+        <li><strong>速度怎么估</strong>：本机两次实测 24.29 / 11.85 tok/s——<span class="hl">同一模型、同一硬件，速度能差一倍</span>，因为第一次跑有缓存预热、后一次受后台负载影响。<strong>这个波动本身就是重要一课</strong>：别拿单次数字当性能结论，要跑多次取中位数。体感上：回答一段 200 字的内容约 8～17 秒，<span class="hl">能用，但不像云端 API 那么快</span>，这个体感你必须亲自体会一次。</li>
+      </ul>
+    </div></div>
+    <div class="row"><div class="lbl pit">实测警告</div><div class="ct">
+      <p><strong>⚠️ 量化不是免费的午餐——本机实测 Qwen3.5-4B 压到 4-bit 后严重崩坏。</strong></p>
+      <p>它不会变成乱码，而是<strong>卡在英文的"Thinking Process:"模板里出不来</strong>：</p>
+      <pre style="margin:8px 0"><code>问: 把「你好」翻译成日文
+答: Thinking Process:
+
+1.  **Analyze the Request:**
+    *   Source text: 你好 (Chinese for "hello")
+    ...
+→ 完全没有回答，一直在输出英文推理框架</code></pre>
+      <p>结果：20 题里 <strong>8 题</strong>都是这个死法，通过率掉到 <strong>60%</strong>（比 0.8B 的 75% 还低），而且<strong>慢 35 倍</strong>（11 分钟 vs 19 秒）。</p>
+      <p><strong>三个必须记住的教训</strong>：<br>
+      ① <span class="hl">量化损失不只看参数量，还看压缩比</span>——4B 比 0.8B 大得多，却因为压到 4-bit 而崩；<br>
+      ② <strong>崩坏的表现是"卡模板"而不是乱码</strong>，肉眼很难发现，<strong>只有跑评测才暴露</strong>——这就是为什么 S6 不能省；<br>
+      ③ 4-bit 反量化本身有开销，<span class="hl">量化可能让你既变差又变慢</span>。</p>
+      <p><strong>动手验证</strong>：<code>%PY% scripts\s5_quant_compare.py --model 2b</code> —— 同一模型 bf16 vs 4-bit 并排对比，这是全计划最直观的实验。</p>
+    </div></div>
+    <div class="row"><div class="lbl pass">验收</div><div class="ct">
+      <p>一个能跑的多轮对话程序：<strong>能流式出词、有显存显示、能记住上下文</strong>。并且你手上有 0.8B 和 2B 两个模型的实测对比表（加载时间 / 显存 / tok·s）。</p>
+    </div></div>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="stage-hd">
+    <div class="stage-no">S4</div>
+    <div class="ti">
+      <h3>理解 token 与上下文：小模型最容易翻车的地方</h3>
+      <div class="sub">从"能跑"到"知道为什么跑不好"</div>
+    </div>
+    <div class="dur">约 4 小时</div>
+  </div>
+  <div class="stage-bd">
+    <div class="row"><div class="lbl do">动手做</div><div class="ct">
+      <p>在 S3 的对话程序上加三样东西：</p>
+      <ul>
+        <li><strong>token 计数器</strong>：用 <code>len(tok.encode(text)["input_ids"])</code> 实时显示本轮消耗</li>
+        <li><strong>上下文水位条</strong>：把"系统提示 + 历史 + 输入 + 已生成"的总量画成进度条，快满时变色</li>
+        <li><strong>截断策略</strong>：从最旧的消息开始丢，或做摘要压缩——亲手实现一次</li>
+      </ul>
+      <p><strong>更值钱的实验</strong>：用 <code>Qwen3.5-2B</code>（4.55GB）把上下文开到极限，同时盯显存。<span class="hl">你会亲眼看到 KV 缓存是怎么把显存吃掉的</span>——这部分显存不在"权重"里，是随对话变长的。这就是为什么"8GB 能装下 4.55GB 的权重"不等于"能跑长对话"。</p>
+    </div></div>
+    <div class="row"><div class="lbl why">要理解</div><div class="ct">
+      <p>上下文窗口是<span class="hl">一个池子，所有东西都挤在里面</span>——系统提示、历史对话、用户输入、模型正在生成的，共享同一个额度。没有"记忆"这种东西，只有"眼前这一段"。</p>
+      <p><strong>更关键的一点</strong>：模型卡上写的窗口长度（比如 128K）是<strong>理论上限，不是有效上限</strong>。实测中小模型往往在用到 40% 左右就开始明显退化，而且退化是<strong>突然发生</strong>的，不是缓慢衰减。埋在长文本中间的信息最容易丢（这就是 "lost in the middle"）。</p>
+      <p><strong>显存的三块账</strong>（这才是本地部署的真账本）：</p>
+      <table style="margin:10px 0">
+        <thead><tr><th>构成</th><th>大小</th><th>会不会变</th></tr></thead>
+        <tbody>
+          <tr><td>模型权重</td><td>固定（0.8B≈1.59GB）</td><td>加载时确定，不变</td></tr>
+          <tr><td>KV 缓存</td><td><strong>随上下文线性增长</strong></td><td>聊得越长越大</td></tr>
+          <tr><td>激活 / 临时</td><td>与批大小、长度相关</td><td>每次前向都变</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-bottom:0">很多人只算第一块就以为够了，结果一聊长就 OOM。<span class="hl">实测一下：同一模型，输入 100 token vs 4000 token，显存差多少。</span></p>
+    </div></div>
+    <div class="row"><div class="lbl pass">验收</div><div class="ct">
+      <p>两个实验结论：<br>
+      ① 把同一段材料分别放在上下文<strong>开头 / 中间 / 结尾</strong>，问同一个问题，记录三次准确率，说出你的模型在哪个位置最不可靠。<br>
+      ② 画出"输入长度 → 显存占用"的关系图（至少 4 个点），算出每 1000 token 大约多吃多少 MB。</p>
+    </div></div>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="stage-hd">
+    <div class="stage-no">S5</div>
+    <div class="ti">
+      <h3>提示工程与约束输出：让 SLM 稳定干活</h3>
+      <div class="sub">投入产出比最高的一环</div>
+    </div>
+    <div class="dur">约 4 小时</div>
+  </div>
+  <div class="stage-bd">
+    <div class="row"><div class="lbl do">动手做</div><div class="ct">
+      <p>同一个任务（比如"从一段商品描述里抽出品牌、型号、价格"），用三种不同的提示结构问同一个模型，<strong>把结果并排记下来</strong>。然后：</p>
+      <ul>
+        <li>试 <code>system</code> / <code>user</code> / <code>assistant</code> 三角色分工</li>
+        <li>加两三个 few-shot 示例，看输出稳定性怎么变</li>
+        <li>让它输出 JSON，观察它在哪一步开始破格式</li>
+        <li>固定 <code>do_sample=False</code>（贪婪解码）跑 5 次，看输出是否完全一致</li>
+      </ul>
+      <p><strong>关键一步：用模型自带的模板，别自己拼字符串。</strong></p>
+      <pre><code># ✅ 正确：让模型自己的模板来决定格式
+ids = tok.apply_chat_template(msgs, add_generation_prompt=True,
+                              return_tensors="pt")
+
+# ❌ 错误：手写 "&lt;|im_start|&gt;user\n...&lt;|im_end|&gt;"
+#    每个模型的特殊 token 都不一样，手拼必错</code></pre>
+      <p><strong>进阶：约束输出是 JSON。</strong>用 <code>outlines</code> 或 <code>lm-format-enforcer</code> 让模型只能生成合法 JSON——这一步做完，你会明白"坏输出"和"不可能的输出"是两回事。</p>
+    </div></div>
+    <div class="row"><div class="lbl why">要理解</div><div class="ct">
+      <p><strong>模型越小，对提示格式越挑剔</strong>。大模型能容忍你随口写，小模型格式错一处输出就散架——这不是它笨，是参数量决定了它没有"容错余量"。</p>
+      <p>真正的解法不是把提示词越写越长，而是<strong>把难点搬出模型</strong>：用模型的 chat 模板（<code>apply_chat_template</code>）而不是自己拼字符串；需要严格 JSON 就用约束解码，让非法 token 在生成时直接被屏蔽——<span class="hl">坏输出从"概率上不太可能"变成"机械上不可能"</span>。</p>
+      <p><strong>实测感受</strong>：0.8B 模型上，提示词改一个标点，输出结构就可能崩。而 2B 上同样改动往往还能扛住。<span class="hl">亲手把这两个模型的"容错余量"差出来</span>，比读十篇 prompt engineering 的文章都管用。</p>
+    </div></div>
+    <div class="row"><div class="lbl pass">验收</div><div class="ct">
+      <p>写一个提示模板，连跑 5 次，输出结构<strong>完全一致</strong>，并且能说清这个模板里每句话为什么必须存在（删掉会怎样）。<br>
+      <strong>加分项</strong>：同一个模板分别在 0.8B 和 2B 上跑，记录成功率差异。</p>
+    </div></div>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="stage-hd">
+    <div class="stage-no">S6</div>
+    <div class="ti">
+      <h3>护栏与评测：把"感觉好点了"变成数字</h3>
+      <div class="sub">没有这一步，你就一直在凭手感调参</div>
+    </div>
+    <div class="dur">约 4 小时</div>
+  </div>
+  <div class="stage-bd">
+    <div class="row"><div class="lbl do">动手做</div><div class="ct">
+      <p>建一个 <strong>20 题的测试集</strong>（题干 + 期望结果），写一个 Python 脚本自动跑完并给出通过率。存成 JSON 便于复用：</p>
+      <pre><code>import json
+
+CASES = [
+  {"in": "抽字段：iPhone 15 Pro 售价 7999 元，苹果出品",
+   "must_contain": ["iPhone 15 Pro", "7999", "苹果"]},
+  {"in": "把这句话改成正式语气：这玩意儿挺好使",
+   "must_not_contain": ["这玩意儿"]},
+  # ... 凑满 20 条，覆盖你真实会遇到的场景
+]
+
+def run_eval(model, tok, cases):
+    ok = 0
+    fails = []
+    for c in cases:
+        out = ask(model, tok, c["in"])
+        passed = all(s in out for s in c.get("must_contain", [])) \
+             and all(s not in out for s in c.get("must_not_contain", []))
+        ok += passed
+        if not passed:
+            fails.append((c["in"], out[:80]))
+    return ok / len(cases), fails
+
+rate, fails = run_eval(model, tok, CASES)
+print(f"通过率: {rate:.1%}")
+for inp, out in fails:
+    print(" ✗", inp[:40], "->", out)</code></pre>
+      <p>然后给应用加两道护栏：</p>
+      <ul>
+        <li><strong>跑题检测</strong>：回答和问题不相关就拒绝</li>
+        <li><strong>原句回吐检测</strong>：模型把你的提问原样吐回来就判失败</li>
+      </ul>
+    </div></div>
+    <div class="row"><div class="lbl why">要理解</div><div class="ct">
+      <p>SLM 一定会跑题、会复读、会在不该说话的时候说话。护栏的本质是把「不可接受的输出」变成<strong>可量化的拒绝条件</strong>。</p>
+      <p>做中文判重时用<strong>字符级重合率</strong>，不要用 bigram——中文短句上 bigram 会大量误判（这条是旧计划里难得的真经验，保留）。</p>
+      <p><span class="hl">最重要的一点：把 5 个模型都跑一遍这份测试集，画一张"参数量 vs 通过率"的图。</span>你会得到属于自己的、真实的 Scaling Law 曲线——哪些任务 0.8B 就够了、哪些必须 2B/4B 才稳。这张图比任何论文都有说服力。</p>
+    </div></div>
+    <div class="row"><div class="lbl pass">验收</div><div class="ct">
+      <p>① 20 题测试集，在一次改动前后各跑一遍，得到两个可比数字。<br>
+      ② 5 个模型的通过率对比表 + "参数量 vs 通过率"曲线。<br>
+      这一步完成后，你就从"玩模型"进入"做工程"了。</p>
+    </div></div>
+  </div>
+</div>
+
+<h2 id="checklist">五、技能清单（可打印打勾）</h2>
+<table>
+  <thead><tr><th style="width:52px">阶段</th><th>能力项</th><th style="width:64px">打勾</th></tr></thead>
+  <tbody>
+    <tr><td>S1</td><td>模型是文件不是服务；参数量 / 精度 / 内存三者换算</td><td></td></tr>
+    <tr><td>S1</td><td>用 Python 直接解析 safetensors 头部张量表</td><td></td></tr>
+    <tr><td>S2</td><td>分词与 token 计数，中英文、跨模型差异实测</td><td></td></tr>
+    <tr><td>S2</td><td>能拆解一个模型的参数去向（主干 / 嵌入 / 视觉 / MTP）</td><td></td></tr>
+    <tr><td>S2</td><td>会用 <code>AutoModelForImageTextToText</code> 加载多模态架构模型</td><td></td></tr>
+    <tr><td>S3</td><td>CUDA 环境搭建（torch+cu124 / accelerate / jinja2）</td><td></td></tr>
+    <tr><td>S3</td><td>流式生成（TextIteratorStreamer + 线程）</td><td></td></tr>
+    <tr><td>S3</td><td>显存监控与量化档位选择（bf16 / 8-bit / 4-bit）</td><td></td></tr>
+    <tr><td>S4</td><td>上下文窗口管理与截断策略</td><td></td></tr>
+    <tr><td>S4</td><td>知道"有效上下文"远小于标称窗口（lost in the middle）</td><td></td></tr>
+    <tr><td>S4</td><td>能算出 KV 缓存随长度的增长速度</td><td></td></tr>
+    <tr><td>S5</td><td>提示模板设计；会用模型自带 chat 模板</td><td></td></tr>
+    <tr><td>S5</td><td>output 约束：约束解码 / 稳定 JSON 输出</td><td></td></tr>
+    <tr><td>S6</td><td>护栏设计：量化拒绝条件与降级路径</td><td></td></tr>
+    <tr><td>S6</td><td>自建评测集，改动前后可比</td><td></td></tr>
+    <tr><td>S6</td><td>画出自己 5 个模型的"参数量 vs 通过率"曲线</td><td></td></tr>
+  </tbody>
+</table>
+
+<h2 id="pitfalls">六、避坑清单</h2>
+<div class="box bad">
+  <div class="t">十二个会让新手白忙一天的坑</div>
+  <ol style="margin-bottom:0">
+    <li><strong>以为模型能"安装"</strong>。它是数据文件，只有加载。装的是运行时。</li>
+    <li><strong>装成 CPU 版 torch</strong>。忘了 <code>--index-url</code>，<code>cuda.is_available()</code> 是 <code>False</code>，慢十倍还不知道为什么。</li>
+    <li><strong>没装 <code>accelerate</code></strong>。用 <code>device_map="cuda"</code> 直接报错卡住。</li>
+    <li><strong>没装 <code>jinja2</code></strong>。<code>apply_chat_template</code> 抛 <code>ImportError</code>。</li>
+    <li><strong>用系统 python 跑 venv 的脚本</strong>。报"没装 transformers"，其实是装到别处去了。</li>
+    <li><strong>模型类选错</strong>。Qwen3.5 是多模态架构，用 <code>AutoModelForCausalLM</code> 加载失败——<span class="hl">看 config.json 的 <code>architectures</code> 字段</span>。</li>
+    <li><strong>手拼 chat 模板字符串</strong>。每个模型的特殊 token 都不同，必错。</li>
+    <li><strong>拿小模型当知识库</strong>。它只会把话说顺，不负责存事实。</li>
+    <li><strong>只算权重显存</strong>。忘了 KV 缓存随对话变长，聊久了照样 OOM。</li>
+    <li><strong>迷信标称上下文长度</strong>。128K 是理论上限，实际 40% 就可能崩。</li>
+    <li><strong>忽略回退警告</strong>。日志里的 "falling back to reference implementation" 意味着慢了好几倍，是白送的优化点。</li>
+    <li><strong>没有评测集就调参</strong>。没有数字，永远收敛不了。</li>
+  </ol>
+</div>
+
+<h2 id="start">七、今天就可以开始</h2>
+<div class="box ok">
+  <div class="t">三步起步</div>
+  <ol style="margin-bottom:0">
+    <li><strong>今天（1 小时）</strong>：S1。写那个 20 行脚本，把 <code>model.safetensors</code> 的张量表打出来。<strong>不加载模型</strong>，纯读文件头。这一步不做，后面全是糊的。</li>
+    <li><strong>明天（2 小时）</strong>：S2。跑分词实验，亲眼看 <code>unbelievable</code> 在两个模型上被切成不同的碎片。</li>
+    <li><strong>本周（5 小时）</strong>：S3。让模型在 GPU 上说出第一句话——1.44 秒加载完、24 tok/s 出词的那一刻，成就感值得。</li>
+  </ol>
+</div>
+
+<div class="box info">
+  <div class="t">配套文档与代码</div>
+  <p style="margin-bottom:0">阶段 S3 之后的实战部分，见同目录下的 <strong>《SLM 项目实战手册》</strong>——3 个递进项目，从本地对话 CLI 一直做到模型对比工作台，含完整 Python 代码与验收标准，全部使用你手上的 5 个模型。</p>
+</div>
+
+<div class="foot">
+  <p>本计划中的实测数据（0.853B 参数、1.44s 加载、1.589GB 显存、24.29 tok/s、Qwen 与 Phi 的分词差异等）来自 2026-10-09 本机真实运行记录，非文档转抄。</p>
+  <p>硬件环境：NVIDIA GeForce RTX 4060 Ti 8188 MiB · 物理内存 63.8GB · Python 3.13.12 · torch 2.6.0+cu124 · transformers 5.19.0 · accelerate 1.15.0</p>
+</div>
+
+</div>
+</body>
+</html>

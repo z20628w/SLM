@@ -1,0 +1,1355 @@
+{
+  "version": 1,
+  "model_root": "model",
+  "note": "仅登记权重与配置还原所需文件；桥接修改见 模型说明.md 与 拉取模型.py。",
+  "entries": [
+    {
+      "id": "Liquid/GGUF/LFM2.5-1.2B-Instruct-GGUF",
+      "dir": "Liquid/GGUF/LFM2.5-1.2B-Instruct-GGUF",
+      "group": "gguf",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 0
+        },
+        {
+          "path": "LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+          "size": 730895168
+        },
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/GGUF/LFM2.5-1.2B-Thinking-GGUF",
+      "dir": "Liquid/GGUF/LFM2.5-1.2B-Thinking-GGUF",
+      "group": "gguf",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-1.2B-Thinking-GGUF",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 0
+        },
+        {
+          "path": "LFM2.5-1.2B-Thinking-Q4_K_M.gguf",
+          "size": 0
+        },
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/GGUF/LFM2.5-2.6B-GGUF",
+      "dir": "Liquid/GGUF/LFM2.5-2.6B-GGUF",
+      "group": "gguf",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-2.6B-GGUF",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 0
+        },
+        {
+          "path": "LFM2.5-2.6B-Q4_K_M.gguf",
+          "size": 1674455040
+        },
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/GGUF/LFM2.5-350M-GGUF",
+      "dir": "Liquid/GGUF/LFM2.5-350M-GGUF",
+      "group": "gguf",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-350M-GGUF",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 0
+        },
+        {
+          "path": "LFM2.5-350M-Q4_K_M.gguf",
+          "size": 229312224
+        },
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/ONNX/LFM2.5-1.2B-Base-ONNX",
+      "dir": "Liquid/ONNX/LFM2.5-1.2B-Base-ONNX",
+      "group": "onnx",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-1.2B-Base-ONNX",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "onnx/model_q4.onnx",
+          "size": 172944
+        },
+        {
+          "path": "onnx/model_q4.onnx_data",
+          "size": 1217650688
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/ONNX/LFM2.5-1.2B-Instruct-ONNX",
+      "dir": "Liquid/ONNX/LFM2.5-1.2B-Instruct-ONNX",
+      "group": "onnx",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-1.2B-Instruct-ONNX",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "onnx/model_q4f16.onnx",
+          "size": 182795
+        },
+        {
+          "path": "onnx/model_q4f16.onnx_data",
+          "size": 760279040
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/ONNX/LFM2.5-1.2B-Thinking-ONNX",
+      "dir": "Liquid/ONNX/LFM2.5-1.2B-Thinking-ONNX",
+      "group": "onnx",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-1.2B-Thinking-ONNX",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "onnx/model_q4f16.onnx",
+          "size": 182795
+        },
+        {
+          "path": "onnx/model_q4f16.onnx_data",
+          "size": 760279040
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/ONNX/LFM2.5-2.6B-ONNX",
+      "dir": "Liquid/ONNX/LFM2.5-2.6B-ONNX",
+      "group": "onnx",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-2.6B-ONNX",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "onnx/model_q4f16.onnx",
+          "size": 222160
+        },
+        {
+          "path": "onnx/model_q4f16.onnx_data",
+          "size": 1063972864
+        },
+        {
+          "path": "onnx/model_q4f16.onnx_data_1",
+          "size": 469958656
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/ONNX/LFM2.5-230M-ONNX",
+      "dir": "Liquid/ONNX/LFM2.5-230M-ONNX",
+      "group": "onnx",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-230M-ONNX",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "onnx/model_q4.onnx",
+          "size": 154010
+        },
+        {
+          "path": "onnx/model_q4.onnx_data",
+          "size": 211111936
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/ONNX/LFM2.5-350M-ONNX",
+      "dir": "Liquid/ONNX/LFM2.5-350M-ONNX",
+      "group": "onnx",
+      "source": "huggingface",
+      "repo": "onnx-community/LFM2.5-350M-ONNX",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "onnx/model_q4f16.onnx",
+          "size": 182827
+        },
+        {
+          "path": "onnx/model_q4f16.onnx_data",
+          "size": 254965760
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/ONNX/LFM2.5-VL-1.6B-ONNX",
+      "dir": "Liquid/ONNX/LFM2.5-VL-1.6B-ONNX",
+      "group": "onnx",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-VL-1.6B-ONNX",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "onnx/decoder_q4.onnx_data",
+          "size": 1217650688
+        },
+        {
+          "path": "onnx/embed_images_q4.onnx_data",
+          "size": 269097152
+        },
+        {
+          "path": "processor_config.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/ONNX/LFM2.5-VL-3B-ONNX",
+      "dir": "Liquid/ONNX/LFM2.5-VL-3B-ONNX",
+      "group": "onnx",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-VL-3B-ONNX",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4.onnx",
+          "size": 314561
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4.onnx_data",
+          "size": 32768000
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4.onnx_data_1",
+          "size": 1048576000
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4.onnx_data_2",
+          "size": 531226624
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4.onnx_data_3",
+          "size": 534642688
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4.onnx_data_4",
+          "size": 456916992
+        },
+        {
+          "path": "onnx/embed_tokens.onnx",
+          "size": 1048576359
+        },
+        {
+          "path": "onnx/vision_encoder_q4.onnx",
+          "size": 294322
+        },
+        {
+          "path": "onnx/vision_encoder_q4.onnx_data",
+          "size": 269097152
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 0
+        },
+        {
+          "path": "processor_config.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/ONNX/LFM2.5-VL-450M-ONNX",
+      "dir": "Liquid/ONNX/LFM2.5-VL-450M-ONNX",
+      "group": "onnx",
+      "source": "huggingface",
+      "repo": "onnx-community/LFM2.5-VL-450M-ONNX",
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4f16.onnx",
+          "size": 187056
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4f16.onnx_data",
+          "size": 221411328
+        },
+        {
+          "path": "onnx/embed_tokens_q4f16.onnx",
+          "size": 1060
+        },
+        {
+          "path": "onnx/embed_tokens_q4f16.onnx_data",
+          "size": 38797312
+        },
+        {
+          "path": "onnx/vision_encoder_q4f16.onnx",
+          "size": 186719
+        },
+        {
+          "path": "onnx/vision_encoder_q4f16.onnx_data",
+          "size": 55330304
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 0
+        },
+        {
+          "path": "processor_config.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/SAFETENSORS/LFM2.5-1.2B-Instruct",
+      "dir": "Liquid/SAFETENSORS/LFM2.5-1.2B-Instruct",
+      "group": "safetensors",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-1.2B-Instruct",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 0
+        },
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "model.safetensors",
+          "size": 2340697936
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/SAFETENSORS/LFM2.5-1.2B-Thinking",
+      "dir": "Liquid/SAFETENSORS/LFM2.5-1.2B-Thinking",
+      "group": "safetensors",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-1.2B-Thinking",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 0
+        },
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "model.safetensors",
+          "size": 2340697936
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/SAFETENSORS/LFM2.5-2.6B",
+      "dir": "Liquid/SAFETENSORS/LFM2.5-2.6B",
+      "group": "safetensors",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-2.6B",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 0
+        },
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "model-00001-of-00002.safetensors",
+          "size": 5329406264
+        },
+        {
+          "path": "model-00002-of-00002.safetensors",
+          "size": 65021192
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Liquid/SAFETENSORS/LFM2.5-350M",
+      "dir": "Liquid/SAFETENSORS/LFM2.5-350M",
+      "group": "safetensors",
+      "source": "huggingface",
+      "repo": "LiquidAI/LFM2.5-350M",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 0
+        },
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "model.safetensors",
+          "size": 708984464
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Qwen/GGUF/Qwen3.5-0.8B-GGUF",
+      "dir": "Qwen/GGUF/Qwen3.5-0.8B-GGUF",
+      "group": "gguf",
+      "source": "huggingface",
+      "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+      "files": [
+        {
+          "path": "Qwen3.5-0.8B-UD-Q4_K_XL.gguf",
+          "size": 558772480
+        },
+        {
+          "path": "mmproj-F16.gguf",
+          "size": 204987232
+        }
+      ]
+    },
+    {
+      "id": "Qwen/GGUF/Qwen3.5-2B-GGUF",
+      "dir": "Qwen/GGUF/Qwen3.5-2B-GGUF",
+      "group": "gguf",
+      "source": "huggingface",
+      "repo": "unsloth/Qwen3.5-2B-GGUF",
+      "files": [
+        {
+          "path": "Qwen3.5-2B-UD-Q4_K_XL.gguf",
+          "size": 1339752704
+        },
+        {
+          "path": "mmproj-F16.gguf",
+          "size": 668227264
+        }
+      ]
+    },
+    {
+      "id": "Qwen/GGUF/Qwen3.5-4B-GGUF",
+      "dir": "Qwen/GGUF/Qwen3.5-4B-GGUF",
+      "group": "gguf",
+      "source": "huggingface",
+      "repo": "unsloth/Qwen3.5-4B-GGUF",
+      "files": [
+        {
+          "path": "Qwen3.5-4B-UD-Q4_K_XL.gguf",
+          "size": 2912109728
+        },
+        {
+          "path": "mmproj-F16.gguf",
+          "size": 672423616
+        }
+      ]
+    },
+    {
+      "id": "Qwen/ONNX/Qwen3.5-0.8B-ONNX",
+      "dir": "Qwen/ONNX/Qwen3.5-0.8B-ONNX",
+      "group": "onnx",
+      "source": "huggingface",
+      "repo": "onnx-community/Qwen3.5-0.8B-ONNX",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4f16.onnx",
+          "size": 1036898
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4f16.onnx_data",
+          "size": 436662272
+        },
+        {
+          "path": "onnx/embed_tokens_q4f16.onnx",
+          "size": 1064
+        },
+        {
+          "path": "onnx/embed_tokens_q4f16.onnx_data",
+          "size": 147005440
+        },
+        {
+          "path": "onnx/vision_encoder_q4f16.onnx",
+          "size": 212694
+        },
+        {
+          "path": "onnx/vision_encoder_q4f16.onnx_data",
+          "size": 61919744
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 0
+        },
+        {
+          "path": "processor_config.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Qwen/ONNX/Qwen3.5-2B-ONNX",
+      "dir": "Qwen/ONNX/Qwen3.5-2B-ONNX",
+      "group": "onnx",
+      "source": "huggingface",
+      "repo": "onnx-community/Qwen3.5-2B-ONNX",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4f16.onnx",
+          "size": 1046438
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4f16.onnx_data",
+          "size": 1089777664
+        },
+        {
+          "path": "onnx/embed_tokens_q4f16.onnx",
+          "size": 1064
+        },
+        {
+          "path": "onnx/embed_tokens_q4f16.onnx_data",
+          "size": 294010880
+        },
+        {
+          "path": "onnx/vision_encoder_q4f16.onnx",
+          "size": 393718
+        },
+        {
+          "path": "onnx/vision_encoder_q4f16.onnx_data",
+          "size": 196945920
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 0
+        },
+        {
+          "path": "processor_config.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Qwen/ONNX/Qwen3.5-4B-ONNX",
+      "dir": "Qwen/ONNX/Qwen3.5-4B-ONNX",
+      "group": "onnx",
+      "source": "huggingface",
+      "repo": "onnx-community/Qwen3.5-4B-ONNX",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4f16.onnx",
+          "size": 1421099
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4f16.onnx_data",
+          "size": 2067208192
+        },
+        {
+          "path": "onnx/decoder_model_merged_q4f16.onnx_data_1",
+          "size": 367513600
+        },
+        {
+          "path": "onnx/embed_tokens_q4f16.onnx",
+          "size": 1064
+        },
+        {
+          "path": "onnx/embed_tokens_q4f16.onnx_data",
+          "size": 367513600
+        },
+        {
+          "path": "onnx/vision_encoder_q4f16.onnx",
+          "size": 393718
+        },
+        {
+          "path": "onnx/vision_encoder_q4f16.onnx_data",
+          "size": 198159360
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 0
+        },
+        {
+          "path": "processor_config.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Qwen/SAFETENSORS/Qwen3.5-0.8B",
+      "dir": "Qwen/SAFETENSORS/Qwen3.5-0.8B",
+      "group": "safetensors",
+      "source": "huggingface",
+      "repo": "Qwen/Qwen3.5-0.8B",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "merges.txt",
+          "size": 0
+        },
+        {
+          "path": "model.safetensors-00001-of-00001.safetensors",
+          "size": 1746942600
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "size": 0
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        },
+        {
+          "path": "video_preprocessor_config.json",
+          "size": 0
+        },
+        {
+          "path": "vocab.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Qwen/SAFETENSORS/Qwen3.5-2B",
+      "dir": "Qwen/SAFETENSORS/Qwen3.5-2B",
+      "group": "safetensors",
+      "source": "huggingface",
+      "repo": "Qwen/Qwen3.5-2B",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 0
+        },
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "merges.txt",
+          "size": 0
+        },
+        {
+          "path": "model.safetensors-00001-of-00001.safetensors",
+          "size": 4548221488
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "size": 0
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        },
+        {
+          "path": "video_preprocessor_config.json",
+          "size": 0
+        },
+        {
+          "path": "vocab.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Qwen/SAFETENSORS/Qwen3.5-4B",
+      "dir": "Qwen/SAFETENSORS/Qwen3.5-4B",
+      "group": "safetensors",
+      "source": "huggingface",
+      "repo": "Qwen/Qwen3.5-4B",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 0
+        },
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "chat_template.jinja",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "merges.txt",
+          "size": 0
+        },
+        {
+          "path": "model.safetensors-00001-of-00002.safetensors",
+          "size": 5329398688
+        },
+        {
+          "path": "model.safetensors-00002-of-00002.safetensors",
+          "size": 3990429408
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "size": 0
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        },
+        {
+          "path": "video_preprocessor_config.json",
+          "size": 0
+        },
+        {
+          "path": "vocab.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "phi/SAFETENSORS/Phi-4-mini-instruct-3.8B",
+      "dir": "phi/SAFETENSORS/Phi-4-mini-instruct-3.8B",
+      "group": "safetensors",
+      "source": "huggingface",
+      "repo": "microsoft/Phi-4-mini-instruct",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 0
+        },
+        {
+          "path": "CODE_OF_CONDUCT.md",
+          "size": 0
+        },
+        {
+          "path": "LICENSE",
+          "size": 0
+        },
+        {
+          "path": "NOTICE.md",
+          "size": 0
+        },
+        {
+          "path": "README.md",
+          "size": 0
+        },
+        {
+          "path": "SECURITY.md",
+          "size": 0
+        },
+        {
+          "path": "added_tokens.json",
+          "size": 0
+        },
+        {
+          "path": "config.json",
+          "size": 0
+        },
+        {
+          "path": "configuration_phi3.py",
+          "size": 0
+        },
+        {
+          "path": "data_summary_card.md",
+          "size": 0
+        },
+        {
+          "path": "generation_config.json",
+          "size": 0
+        },
+        {
+          "path": "merges.txt",
+          "size": 0
+        },
+        {
+          "path": "model-00001-of-00002.safetensors",
+          "size": 4903637712
+        },
+        {
+          "path": "model-00002-of-00002.safetensors",
+          "size": 2768428504
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "size": 0
+        },
+        {
+          "path": "modeling_phi3.py",
+          "size": 0
+        },
+        {
+          "path": "sample_finetune.py",
+          "size": 0
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 0
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 0
+        },
+        {
+          "path": "vocab.json",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Matting/ONNX/BiRefNet-General-ONNX",
+      "dir": "Matting/ONNX/BiRefNet-General-ONNX",
+      "group": "matting",
+      "source": "url",
+      "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/birefnet-general-epoch_244.onnx",
+      "files": [
+        {
+          "path": "BiRefNet-general-epoch_244.onnx",
+          "size": 972666916
+        }
+      ]
+    },
+    {
+      "id": "Matting/ONNX/ISNet-General-Use-ONNX",
+      "dir": "Matting/ONNX/ISNet-General-Use-ONNX",
+      "group": "matting",
+      "source": "url",
+      "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx",
+      "files": [
+        {
+          "path": "isnet-general-use.onnx",
+          "size": 178648008
+        }
+      ]
+    },
+    {
+      "id": "Matting/ONNX/Silueta-ONNX",
+      "dir": "Matting/ONNX/Silueta-ONNX",
+      "group": "matting",
+      "source": "url",
+      "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/silueta.onnx",
+      "files": [
+        {
+          "path": "silueta.onnx",
+          "size": 44173029
+        }
+      ]
+    },
+    {
+      "id": "Matting/ONNX/U2Net-ONNX",
+      "dir": "Matting/ONNX/U2Net-ONNX",
+      "group": "matting",
+      "source": "url",
+      "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx",
+      "files": [
+        {
+          "path": "u2net.onnx",
+          "size": 175997641
+        }
+      ]
+    },
+    {
+      "id": "Matting/ONNX/U2NetP-ONNX",
+      "dir": "Matting/ONNX/U2NetP-ONNX",
+      "group": "matting",
+      "source": "url",
+      "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx",
+      "files": [
+        {
+          "path": "u2netp.onnx",
+          "size": 4574861
+        }
+      ]
+    }
+  ]
+}

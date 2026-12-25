@@ -1,0 +1,148 @@
+{
+  "$doc": [
+    "每个模型一张「调试台能力卡」—— 决定这个模型的页面长什么样。",
+    "",
+    "字段：",
+    "  apps    : 这台子装配哪几个面板，数组顺序 = 侧栏 / 主区的排列顺序。",
+    "            可选值：chat | media | frames | caption | detect | tool | long | matting",
+    "  main    : 主用途。决定侧栏哪张折叠卡默认展开、索引墙徽章与 CTA 文案。必须是 apps 里的 key。",
+    "  presets : 一键预设装配哪几条，数组顺序 = 按钮顺序。key 见下面 presetKeys。",
+    "  note    : 可选，写人看的。为什么这个模型是这几个面板 —— 下次改它之前先读这句。",
+    "  src     : 可选。面板说明里那句「官方原文」；不写就自动从 models.json 的 good 里捞。",
+    "",
+    "★ 本文件只管【页面结构】。官方 good / bad / focus 仍在 shared/models.json：",
+    "  事实改那边，页面改这边。⚠ 标记（本机跑不动的媒体面板）由 bad 现算，不写进卡片。",
+    "★ 没登记的模型会回退到改造前那套正则推导（index.html 的 deriveAppKeys），",
+    "  那只是给新模型垫底用的，别依赖 —— 加新模型就顺手补一张卡。",
+    "★ 故意不抽「家族默认值」：宁可 12 张卡各自写全，也不要为了少打字引入一层继承，",
+    "  否则「改一个模型的页面」又要跨两处找。",
+    "",
+    "为什么要有这个文件：改造前装配规则散在 4 处（models.json、buildApps 里 6 个正则、",
+    "PRESET_RULES 里 12 条正则、isLiquid/家族前缀），18 条正则还是全局的 —— 新模型的官方原文",
+    "可能被老正则误命中，悄悄改掉别的模型的页面（实测踩过两次：「语言」撞 1.2B-Base、",
+    "「图像」撞 VL-1.6B 的分辨率描述）。现在结构改成「明说」，正则只用于降级与前引文。",
+    "",
+    "2026-10-10 建卡时的初始值 = 改造前实测装配结果（CDP 逐台 dump，见 test/_snap_before.json），",
+    "所以上线那一刻 12 台行为与改造前完全一致。"
+  ],
+
+  "presetKeys": {
+    "caption": "实时画面字幕",
+    "detect": "目标检测 / 视觉定位",
+    "ocr": "OCR / 文档解析",
+    "multilang": "多语言对照",
+    "vqa": "图像描述 / 视觉问答",
+    "tool": "工具调用",
+    "struct": "结构化抽取",
+    "longctx": "长上下文 / RAG",
+    "reason": "需要推理链的任务",
+    "write": "写作 / 长文生成",
+    "base": "基座续写对照",
+    "lowlat": "极低延迟短回答"
+  },
+
+  "models": {
+    "qwen3.5-0.8b-onnx": {
+      "apps": ["chat", "media", "frames", "detect", "long"],
+      "main": "detect",
+      "presets": ["vqa", "ocr", "detect", "multilang"],
+      "note": "官方点名 图像问答 / OCR / 视觉定位 / 201 语种。有视觉塔 → media；config 带 video_token_id → frames；官方写了「定位」→ detect 且当主用途。未提实时字幕，所以不装 caption 字幕台。"
+    },
+    "qwen3.5-2b-onnx": {
+      "apps": ["chat", "media", "frames", "detect", "long"],
+      "main": "detect",
+      "presets": ["ocr", "detect", "multilang"],
+      "note": "与 0.8B 同结构（同系列同任务）；差别只在参数规模与预设命中项少一条「图像描述」。"
+    },
+    "qwen3.5-4b-onnx": {
+      "apps": ["chat", "media", "frames", "long"],
+      "main": "long",
+      "presets": ["write", "longctx"],
+      "note": "★ 和 0.8B/2B 不是同一张台子：models.json 的 bad 写了「本机 8GB 显存跑图像/视频推理必崩」→ media/frames 被 visionBlocked 标 ⚠ 并失去当主用途的资格，主用途因此落到 long。这就是「同一系列也不能想当然复用」的活例子。"
+    },
+    "lfm2.5-vl-450m-onnx": {
+      "apps": ["chat", "media", "caption", "detect", "long"],
+      "main": "caption",
+      "presets": ["caption", "vqa", "detect", "multilang"],
+      "note": "官方点名【实时画面字幕】/ 图像描述 / bbox 视觉定位 → 唯一该装 caption 字幕台的两档之一，主用途就是它。"
+    },
+    "lfm2.5-vl-1.6b-onnx": {
+      "apps": ["chat", "media", "caption", "long"],
+      "main": "caption",
+      "presets": ["vqa", "ocr", "multilang", "caption"],
+      "note": "官方点名 多图 / 高清图 / OCR / 实时视频字幕 → 装字幕台，主用途 caption。没写「检测/定位」所以不装 detect（注意官方那句「高分辨率图像」讲的是分辨率，不是检测任务，别被字面骗了）。"
+    },
+    "lfm2.5-vl-3b-onnx": {
+      "apps": ["chat", "media", "long"],
+      "main": "media",
+      "presets": ["vqa", "ocr", "multilang"],
+      "note": "多图 / 高清图 / OCR，但**官方没点名实时字幕**，所以不装字幕台（装了就名不副实），主用途退回 media 图像输入。"
+    },
+    "lfm2.5-350m-onnx": {
+      "apps": ["chat", "tool", "long"],
+      "main": "tool",
+      "presets": ["struct", "tool", "lowlat"],
+      "note": "纯文本。官方点名 数据抽取 / 结构化 JSON / 工具调用 / 极低延迟 → 主用途 tool。"
+    },
+    "lfm2.5-1.2b-instruct-onnx": {
+      "apps": ["chat", "tool", "long"],
+      "main": "tool",
+      "presets": ["tool", "struct", "longctx", "lowlat"],
+      "note": "纯文本，指令对齐版。与 350M 同结构；预设多了 longctx，少一条 lowlat（官方原文没写「极低延迟」）。"
+    },
+    "lfm2.5-1.2b-thinking-onnx": {
+      "apps": ["chat", "tool", "long"],
+      "main": "tool",
+      "presets": ["reason", "tool", "struct", "longctx"],
+      "note": "纯文本，自带思考链 → 多一条「需要推理链的任务」预设（reason）。"
+    },
+    "lfm2.5-2.6b-onnx": {
+      "apps": ["chat", "tool", "long"],
+      "main": "tool",
+      "presets": ["tool", "longctx", "struct"],
+      "note": "纯文本，同族里参数最大的一档。结构同 1.2B-Instruct，预设少了 lowlat。"
+    },
+    "lfm2.5-230m-onnx": {
+      "apps": ["chat", "tool", "long"],
+      "main": "tool",
+      "presets": ["tool", "struct", "lowlat"],
+      "note": "纯文本，最小档。结构同 350M，预设少了 longctx。"
+    },
+    "lfm2.5-1.2b-base-onnx": {
+      "apps": ["chat", "long"],
+      "main": "long",
+      "presets": ["base"],
+      "note": "★ 未做指令对齐的基座。官方定位是「微调起点 / 私有数据训练」，没有任何任务能力可点 → 只有 chat + long，一键预设只有「基座续写对照」（它的价值就是当对照组）。"
+    },
+    "u2net-onnx": {
+      "apps": ["matting"],
+      "main": "matting",
+      "presets": [],
+      "note": "单文件 ONNX 显著目标分割，不是生成式语言模型：只装配「抠图 / 透明 PNG」面板，走 onnxruntime-web 直接推理，不走 transformers.js 的对话/预设管线。"
+    },
+    "u2netp-onnx": {
+      "apps": ["matting"],
+      "main": "matting",
+      "presets": [],
+      "note": "U²-Net 轻量版，同 u2net 的装配；4.4 MB，浏览器端加载最快。"
+    },
+    "silueta-onnx": {
+      "apps": ["matting"],
+      "main": "matting",
+      "presets": [],
+      "note": "Silueta（U²-Net 43MB 缩小版），同 u2net 的装配。"
+    },
+    "isnet-general-use-onnx": {
+      "apps": ["matting"],
+      "main": "matting",
+      "presets": [],
+      "note": "IS-Net 高精细分割，单文件 ONNX；边缘优于 U²-Net 系，1024×1024 输入。"
+    },
+    "birefnet-general-onnx": {
+      "apps": ["matting"],
+      "main": "matting",
+      "presets": [],
+      "note": "BiRefNet 通用高精度抠图，单文件 ONNX（927.6 MB）；首选细枝、叶片边缘，低配机请用 u2netp / silueta。"
+    }
+  }
+}
