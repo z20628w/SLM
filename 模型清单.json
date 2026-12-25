@@ -1,7 +1,7 @@
 {
   "version": 1,
   "model_root": "model",
-  "note": "仅登记权重与配置还原所需文件；桥接修改见 模型说明.md 与 拉取模型.py。",
+  "note": "仅登记权重与配置还原所需文件；模型原仓自带的 .gitattributes 不入库，桥接修改见 模型说明.md 与 拉取模型.py。",
   "entries": [
     {
       "id": "Liquid/GGUF/LFM2.5-1.2B-Instruct-GGUF",
@@ -10,10 +10,6 @@
       "source": "huggingface",
       "repo": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
       "files": [
-        {
-          "path": ".gitattributes",
-          "size": 0
-        },
         {
           "path": "LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
           "size": 730895168
@@ -36,10 +32,6 @@
       "repo": "LiquidAI/LFM2.5-1.2B-Thinking-GGUF",
       "files": [
         {
-          "path": ".gitattributes",
-          "size": 0
-        },
-        {
           "path": "LFM2.5-1.2B-Thinking-Q4_K_M.gguf",
           "size": 0
         },
@@ -61,10 +53,6 @@
       "repo": "LiquidAI/LFM2.5-2.6B-GGUF",
       "files": [
         {
-          "path": ".gitattributes",
-          "size": 0
-        },
-        {
           "path": "LFM2.5-2.6B-Q4_K_M.gguf",
           "size": 1674455040
         },
@@ -85,10 +73,6 @@
       "source": "huggingface",
       "repo": "LiquidAI/LFM2.5-350M-GGUF",
       "files": [
-        {
-          "path": ".gitattributes",
-          "size": 0
-        },
         {
           "path": "LFM2.5-350M-Q4_K_M.gguf",
           "size": 229312224
@@ -572,10 +556,6 @@
       "repo": "LiquidAI/LFM2.5-1.2B-Instruct",
       "files": [
         {
-          "path": ".gitattributes",
-          "size": 0
-        },
-        {
           "path": "LICENSE",
           "size": 0
         },
@@ -621,10 +601,6 @@
       "repo": "LiquidAI/LFM2.5-1.2B-Thinking",
       "files": [
         {
-          "path": ".gitattributes",
-          "size": 0
-        },
-        {
           "path": "LICENSE",
           "size": 0
         },
@@ -669,10 +645,6 @@
       "source": "huggingface",
       "repo": "LiquidAI/LFM2.5-2.6B",
       "files": [
-        {
-          "path": ".gitattributes",
-          "size": 0
-        },
         {
           "path": "LICENSE",
           "size": 0
@@ -722,10 +694,6 @@
       "source": "huggingface",
       "repo": "LiquidAI/LFM2.5-350M",
       "files": [
-        {
-          "path": ".gitattributes",
-          "size": 0
-        },
         {
           "path": "LICENSE",
           "size": 0
@@ -1075,10 +1043,6 @@
       "repo": "Qwen/Qwen3.5-2B",
       "files": [
         {
-          "path": ".gitattributes",
-          "size": 0
-        },
-        {
           "path": "LICENSE",
           "size": 0
         },
@@ -1135,10 +1099,6 @@
       "source": "huggingface",
       "repo": "Qwen/Qwen3.5-4B",
       "files": [
-        {
-          "path": ".gitattributes",
-          "size": 0
-        },
         {
           "path": "LICENSE",
           "size": 0
@@ -1200,10 +1160,6 @@
       "source": "huggingface",
       "repo": "microsoft/Phi-4-mini-instruct",
       "files": [
-        {
-          "path": ".gitattributes",
-          "size": 0
-        },
         {
           "path": "CODE_OF_CONDUCT.md",
           "size": 0
